@@ -715,7 +715,7 @@ function viewHome(){
     +'<div class="stats">'
     +'<div><p class="v serif">'+PRODUCTS.length+'</p><p class="l">Sample pieces</p></div>'
     +'<div><p class="v serif">'+LOOKS.length+'</p><p class="l">Looks</p></div>'
-    +'<div><p class="v serif">14</p><p class="l">Days to return</p></div>'
+    +'<div><p class="v serif">6</p><p class="l">Categories</p></div>'
     +'</div></div>'
     +'<div class="ph img-zoom"><img src="'+imgKey("suits11")+'" alt="Model in the SAKR dove grey suit" loading="lazy" /></div>'
     +"</section>";
@@ -1224,7 +1224,7 @@ render();
       el.textContent=String(Math.round(to*(1-Math.pow(1-k,2))));
       if(k<1) requestAnimationFrame(step); else el.textContent=String(to);
     }
-    requestAnimationFrame(step);
+    requestAnimationFrame(step); setTimeout(function(){ el.textContent=String(to); }, dur+350);
   }
 
   var KF={
