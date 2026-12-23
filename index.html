@@ -1288,7 +1288,7 @@ render();
     var stats=root.querySelectorAll(".stats .v");
     for(var k2=0;k2<stats.length;k2++){
       var n=parseInt(stats[k2].textContent,10);
-      if(!isNaN(n)){ stats[k2].setAttribute("data-count",String(n)); stats[k2].textContent="0"; }
+      if(!isNaN(n)){ stats[k2].setAttribute("data-count",String(n)); }
     }
     if(!reduce) addBands(root);
     var items=root.querySelectorAll("[data-kind]");
