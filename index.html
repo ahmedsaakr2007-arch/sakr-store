@@ -97,6 +97,28 @@ img{display:block;max-width:100%}
   .lks-pieces li{width:6rem}
 }
 
+
+/* header show/hide */
+header{will-change:transform;transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+header.hdr-hidden{transform:translateY(-102%)}
+header.hdr-slim .header-grid{padding-top:.4rem;padding-bottom:.4rem}
+header.hdr-slim .logo .word{font-size:22px}
+header.hdr-slim .logo .sub{display:none}
+@media(min-width:1024px){header.hdr-slim .logo .word{font-size:24px}}
+header.hdr-slim{box-shadow:0 1px 0 rgba(0,0,0,.04)}
+
+/* motion layer — no hidden start states in CSS: the reveal runs in JS,
+   so content stays visible if the animation never runs */
+.rv-line{display:block;overflow:hidden;padding-bottom:.06em}
+.rv-line>span{display:block;font-style:inherit}
+.hero-p img{will-change:transform}
+.motion-band{display:flex;width:100%;height:clamp(34px,4vw,58px);overflow:hidden;background:var(--bg)}
+.motion-band>span{display:block;height:100%}
+.motion-band>span:nth-child(1){width:52%;background:var(--stone)}
+.motion-band>span:nth-child(2){width:26%;background:var(--camel)}
+.motion-band>span:nth-child(3){width:22%;background:var(--text)}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+
 /* header */
 header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
 .header-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:.75rem;padding-bottom:.75rem}
@@ -486,7 +508,7 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surfa
 /* SAKR public copy — same collection as the store, no accounts and no server.
    Bag, wishlist and orders live in this browser only (localStorage), which the
    page states openly in the footer, at checkout and on the tracking page. */
-var CATALOG = {"PRODUCTS":[{"id":"coat-camel","name":"Camel Overcoat","category":"coats","price":24500,"detail":"Double-breasted, long fit","sizes":["48","50","52","54","56"],"colors":["Camel","Sand","Charcoal"],"img":"coats11","tag":"Icon"},{"id":"coat-noir","name":"Noir Long Overcoat","category":"coats","price":26900,"detail":"Belted, long line","sizes":["48","50","52","54","56"],"colors":["Noir","Charcoal"],"img":"coats07","tag":"New In"},{"id":"coat-stone","name":"Tan Single-Breasted Coat","category":"coats","price":21900,"detail":"Soft shoulder, two-button","sizes":["48","50","52","54","56"],"colors":["Tan","Camel"],"img":"coats06"},{"id":"coat-charcoal","name":"Grey Overcoat","category":"coats","price":23400,"detail":"Long line, notch lapel","sizes":["48","50","52","54","56"],"colors":["Grey","Charcoal"],"img":"coats02"},{"id":"coat-pinstripe","name":"Check Overcoat","category":"coats","price":25800,"detail":"Chalk check, long line","sizes":["48","50","52","54","56"],"colors":["Charcoal Check","Navy Check"],"img":"coats00"},{"id":"coat-taupe","name":"Brown Double-Breasted Coat","category":"coats","price":18700,"detail":"Notch lapel, long fit","sizes":["48","50","52","54","56"],"colors":["Brown","Taupe"],"img":"coats10"},{"id":"coat-sahara","name":"Sahara Camel Coat","category":"coats","price":27600,"detail":"Wide lapel, long fit","sizes":["48","50","52","54","56"],"colors":["Camel","Sand"],"img":"coats09","tag":"Limited"},{"id":"suit-navy","name":"Midnight Navy Suit","category":"suits","price":28900,"detail":"Two-button, notch lapel","sizes":["48","50","52","54","56"],"colors":["Midnight Navy","Charcoal","Noir"],"img":"suits00","tag":"Icon"},{"id":"suit-royal","name":"Deep Navy Suit","category":"suits","price":26400,"detail":"Single-button, peak lapel","sizes":["48","50","52","54","56"],"colors":["Navy","Midnight"],"img":"suits04"},{"id":"suit-azure","name":"Azure Three-Piece","category":"suits","price":24700,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Azure","Blue"],"img":"suits05"},{"id":"suit-midnight","name":"Grey Check Three-Piece","category":"suits","price":32800,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Grey Check","Charcoal"],"img":"suits07","tag":"New In"},{"id":"suit-noir","name":"Noir Evening Suit","category":"suits","price":31500,"detail":"Slim lapel, evening cut","sizes":["48","50","52","54","56"],"colors":["Noir"],"img":"suits09"},{"id":"suit-charcoal","name":"Grey Three-Piece Suit","category":"suits","price":27900,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Grey","Charcoal"],"img":"suits10"},{"id":"suit-grey","name":"Dove Grey Suit","category":"suits","price":25600,"detail":"Soft shoulder, patch pocket","sizes":["48","50","52","54","56"],"colors":["Dove Grey","Stone"],"img":"suits11"},{"id":"shirt-poplin","name":"White Shirt","category":"shirts","price":5900,"detail":"Spread collar, button front","sizes":["S","M","L","XL","XXL"],"colors":["White","Sky","Ivory"],"img":"shirts00","tag":"Essential"},{"id":"shirt-twill","name":"White Dress Shirt","category":"shirts","price":6400,"detail":"Cutaway collar, slim fit","sizes":["S","M","L","XL","XXL"],"colors":["White","Ivory"],"img":"shirts01"},{"id":"knit-ivory","name":"Ivory Knit Polo","category":"shirts","price":7800,"detail":"Polo collar, ribbed cuff","sizes":["S","M","L","XL","XXL"],"colors":["Ivory","Camel","Charcoal"],"img":"shirts05","tag":"Icon"},{"id":"knit-noir","name":"Noir Turtleneck","category":"shirts","price":7200,"detail":"Roll neck, fine gauge","sizes":["S","M","L","XL","XXL"],"colors":["Noir","Charcoal"],"img":"shirts03"},{"id":"knit-charcoal","name":"Sage Roll-Neck","category":"shirts","price":6900,"detail":"Relaxed fit, roll neck","sizes":["S","M","L","XL","XXL"],"colors":["Sage","Olive","Grey"],"img":"shirts04"},{"id":"knit-grey","name":"Grey Knit","category":"shirts","price":6600,"detail":"Crew neck, ribbed cuff","sizes":["S","M","L","XL","XXL"],"colors":["Grey Melange","Stone"],"img":"shirts07"},{"id":"knit-cocoa","name":"Camel Cable Knit","category":"shirts","price":7100,"detail":"Cable knit, crew neck","sizes":["S","M","L","XL","XXL"],"colors":["Camel","Tan"],"img":"shirts08"},{"id":"trouser-navy","name":"Blue Trousers","category":"trousers","price":8400,"detail":"Flat front, tapered leg","sizes":["30","32","34","36","38"],"colors":["Blue","Navy"],"img":"trousers00"},{"id":"trouser-charcoal","name":"Charcoal Tailored Trousers","category":"trousers","price":7900,"detail":"Creased front, slim leg","sizes":["30","32","34","36","38"],"colors":["Charcoal","Grey"],"img":"trousers01"},{"id":"trouser-grey","name":"Sand Trousers","category":"trousers","price":8200,"detail":"Flat front, straight leg","sizes":["30","32","34","36","38"],"colors":["Sand","Stone","Grey"],"img":"trousers02","tag":"Essential"},{"id":"trouser-noir","name":"Noir Evening Trousers","category":"trousers","price":8800,"detail":"Slim, clean front","sizes":["30","32","34","36","38"],"colors":["Noir"],"img":"trousers03"},{"id":"trouser-taupe","name":"Taupe Pleated Trousers","category":"trousers","price":9200,"detail":"Double pleat, high rise","sizes":["30","32","34","36","38"],"colors":["Brown","Taupe"],"img":"trousers07","tag":"New In"},{"id":"trouser-pleated-grey","name":"Pleated Grey Trousers","category":"trousers","price":9200,"detail":"High-rise, straight leg","sizes":["30","32","34","36","38"],"colors":["Taupe","Stone","Grey"],"img":"trousers09","tag":"Icon"},{"id":"trouser-stone","name":"Stone Wide Trousers","category":"trousers","price":8600,"detail":"Wide leg, cropped hem","sizes":["30","32","34","36","38"],"colors":["Stone","Grey"],"img":"trousers10"},{"id":"shoe-penny-cognac","name":"Cognac Penny Loafers","category":"shoes","price":11600,"detail":"Penny strap, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Cognac","Dark Brown","Noir"],"img":"shoes00","tag":"Icon"},{"id":"shoe-loafer-dark","name":"Black Loafers","category":"shoes","price":10900,"detail":"Penny strap, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Noir","Black"],"img":"shoes01"},{"id":"shoe-loafer-tan","name":"Tan Apron Loafers","category":"shoes","price":11200,"detail":"Apron toe, stacked heel","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Cognac"],"img":"shoes02"},{"id":"shoe-penny-light","name":"Sand Penny Loafers","category":"shoes","price":10400,"detail":"Pale sand, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Brown","Chocolate"],"img":"shoes03"},{"id":"shoe-loafer-walnut","name":"Walnut Brogues","category":"shoes","price":11800,"detail":"Brogue detail, walnut tone","sizes":["40","41","42","43","44","45","46"],"colors":["Walnut","Dark Brown"],"img":"shoes04"},{"id":"shoe-driving","name":"Lug-Sole Loafers","category":"shoes","price":9600,"detail":"Lug sole, contrast stitch","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Dark Brown","Navy"],"img":"shoes05"},{"id":"shoe-oxford","name":"Oxford Dress Shoes","category":"shoes","price":13900,"detail":"Closed lacing, polished finish","sizes":["40","41","42","43","44","45","46"],"colors":["Dark Brown","Noir"],"img":"shoes06","tag":"Essential"},{"id":"acc-belt-cognac","name":"Cognac Belt","category":"accessories","price":3400,"detail":"Brushed buckle, flat strap","sizes":["85","90","95","100","105"],"colors":["Cognac","Dark Brown","Noir"],"img":"acc00"},{"id":"acc-belt-tan","name":"Dark Brown Belt","category":"accessories","price":3200,"detail":"Stitched edges","sizes":["85","90","95","100","105"],"colors":["Dark Brown","Cognac"],"img":"acc02"},{"id":"acc-belt-noir","name":"Noir Dress Belt","category":"accessories","price":3600,"detail":"Slim profile, gunmetal buckle","sizes":["85","90","95","100","105"],"colors":["Noir","Dark Brown"],"img":"acc03"},{"id":"acc-tie-white","name":"Navy Printed Tie","category":"accessories","price":2900,"detail":"Hand-rolled edges","sizes":["One Size"],"colors":["Navy","Indigo"],"img":"acc05"},{"id":"acc-tie-ivory","name":"Black Tie","category":"accessories","price":2700,"detail":"Satin finish, slim blade","sizes":["One Size"],"colors":["Noir","Charcoal"],"img":"acc08"},{"id":"acc-sunglasses","name":"Noir Sunglasses","category":"accessories","price":6500,"detail":"Dark lenses, no logo","sizes":["One Size"],"colors":["Noir","Tortoise"],"img":"accSunglasses","tag":"New In"},{"id":"acc-wallet","name":"Bifold Wallet","category":"accessories","price":4200,"detail":"Six cards, folded notes","sizes":["One Size"],"colors":["Cognac","Dark Brown","Noir"],"img":"accWallet"},{"id":"acc-scarf","name":"Grey Scarf","category":"accessories","price":4800,"detail":"Fringed ends, soft drape","sizes":["One Size"],"colors":["Grey","Navy","Camel"],"img":"accScarf"}],"LOOKS":[{"n":1,"title":"The Camel Line","note":"The camel overcoat worn long over navy trousers.","img":"coats11","pieces":["coat-camel","trouser-navy"]},{"n":2,"title":"Noir, Entirely","note":"The black belted overcoat over a white shirt and a black tie.","img":"coats07","pieces":["coat-noir","shirt-poplin","acc-tie-ivory"]},{"n":3,"title":"Tan & Charcoal","note":"A tan overcoat over a white shirt, worn with charcoal trousers.","img":"coats06","pieces":["coat-stone","shirt-poplin","trouser-charcoal"]},{"n":4,"title":"Midnight Boardroom","note":"The navy suit, a white shirt and a navy tie.","img":"suits00","pieces":["suit-navy","shirt-poplin","acc-tie-white"]},{"n":5,"title":"Evening Noir","note":"The black suit over a white shirt, collar open.","img":"suits09","pieces":["suit-noir","shirt-twill"]},{"n":6,"title":"Sahara Weekend","note":"The camel coat over black, finished with a tan shoe.","img":"coats09","pieces":["coat-sahara","knit-noir","trouser-noir","shoe-loafer-tan"]}],"CATEGORIES":[{"id":"all","label":"All Pieces"},{"id":"coats","label":"Overcoats"},{"id":"suits","label":"Suits"},{"id":"shirts","label":"Shirts & Knits"},{"id":"trousers","label":"Trousers"},{"id":"shoes","label":"Shoes"},{"id":"accessories","label":"Accessories"}]};
+var CATALOG = {"PRODUCTS": [{"id": "coat-tan", "name": "Tan Jacket", "category": "coats", "price": 26900, "detail": "Notch lapel, single-breasted", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Black"], "img": "coat-tan"}, {"id": "coat-camel", "name": "Camel Overcoat", "category": "coats", "price": 24500, "detail": "Notch lapel, long line", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Camel"], "img": "coat-camel"}, {"id": "suit-black", "name": "Black Suit", "category": "suits", "price": 28900, "detail": "Two-button, notch lapel", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Black"], "img": "suit-black"}, {"id": "suit-cream", "name": "Cream Suit", "category": "suits", "price": 26400, "detail": "Single-breasted, tapered leg", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Cream"], "img": "suit-cream"}, {"id": "suit-blue", "name": "Blue Suit", "category": "suits", "price": 25600, "detail": "Notch lapel, checked blue", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Light Grey"], "img": "suit-blue"}, {"id": "suit-charcoal", "name": "Charcoal Suit", "category": "suits", "price": 27900, "detail": "Two-button, straight leg", "sizes": ["48", "50", "52", "54", "56"], "colors": ["Charcoal"], "img": "suit-charcoal"}, {"id": "shirt-white", "name": "White Shirt", "category": "shirts", "price": 7200, "detail": "Poplin, regular fit", "sizes": ["S", "M", "L", "XL"], "colors": ["Grey"], "img": "shirt-white"}, {"id": "shirt-blue", "name": "Blue Shirt", "category": "shirts", "price": 5900, "detail": "Button front, long sleeve", "sizes": ["S", "M", "L", "XL"], "colors": ["Blue"], "img": "shirt-blue"}, {"id": "tee-navy", "name": "Navy Tee", "category": "shirts", "price": 2400, "detail": "Short sleeve, crew neck", "sizes": ["S", "M", "L", "XL"], "colors": ["Navy"], "img": "tee-navy"}, {"id": "tee-white", "name": "White Tee", "category": "shirts", "price": 2200, "detail": "Short sleeve, crew neck", "sizes": ["S", "M", "L", "XL"], "colors": ["White"], "img": "tee-white"}, {"id": "trouser-chino", "name": "Cotton Chinos", "category": "trousers", "price": 4900, "detail": "Straight leg, shown in five colourways", "sizes": ["30", "32", "34", "36", "38"], "colors": ["Sand"], "img": "trouser-chino"}, {"id": "shoe-blue-derby", "name": "Blue Derby Shoes", "category": "shoes", "price": 11800, "detail": "Lace-up, plain toe", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Blue"], "img": "shoe-blue-derby"}, {"id": "shoe-brown-loafer", "name": "Brown Loafers", "category": "shoes", "price": 11200, "detail": "Penny strap, low profile", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Brown"], "img": "shoe-brown-loafer"}, {"id": "shoe-black-derby", "name": "Black Derby Shoes", "category": "shoes", "price": 10900, "detail": "Lace-up, plain toe", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Black"], "img": "shoe-black-derby"}, {"id": "shoe-blue-slipon", "name": "Blue Slip-Ons", "category": "shoes", "price": 9600, "detail": "Slip-on, low profile", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Blue"], "img": "shoe-blue-slipon"}, {"id": "shoe-black-formal", "name": "Black Formal Shoes", "category": "shoes", "price": 11600, "detail": "Lace-up, plain toe", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Black"], "img": "shoe-black-formal"}, {"id": "shoe-black-oxford", "name": "Black Oxfords", "category": "shoes", "price": 13900, "detail": "Closed lacing, polished", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Black"], "img": "shoe-black-oxford"}, {"id": "shoe-brown-derby", "name": "Brown Derby Shoes", "category": "shoes", "price": 10400, "detail": "Lace-up, brogue detail", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Brown"], "img": "shoe-brown-derby"}, {"id": "shoe-brown-laceup", "name": "Brown Lace-Up Shoes", "category": "shoes", "price": 10800, "detail": "Lace-up, soft finish", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Brown"], "img": "shoe-brown-laceup"}, {"id": "shoe-tan-boot", "name": "Tan Ankle Boots", "category": "shoes", "price": 13400, "detail": "Zip side, stacked heel", "sizes": ["40", "41", "42", "43", "44", "45"], "colors": ["Tan"], "img": "shoe-tan-boot"}, {"id": "acc-belt-tan", "name": "Tan Belt", "category": "accessories", "price": 3400, "detail": "Flat strap, brushed buckle", "sizes": ["One Size"], "colors": ["Tan"], "img": "acc-belt-tan"}, {"id": "acc-belt-cognac", "name": "Cognac Belt", "category": "accessories", "price": 3200, "detail": "Flat strap, gold buckle", "sizes": ["One Size"], "colors": ["Cognac"], "img": "acc-belt-cognac"}, {"id": "acc-wallet", "name": "Brown Wallet", "category": "accessories", "price": 4200, "detail": "Bifold, note pocket", "sizes": ["One Size"], "colors": ["Brown"], "img": "acc-wallet"}, {"id": "acc-cardholder", "name": "Card Holder", "category": "accessories", "price": 2900, "detail": "Six slots, slim", "sizes": ["One Size"], "colors": ["Burgundy"], "img": "acc-cardholder"}, {"id": "acc-tie-navy", "name": "Navy Tie", "category": "accessories", "price": 2700, "detail": "Printed, slim blade", "sizes": ["One Size"], "colors": ["Navy"], "img": "acc-tie-navy"}, {"id": "acc-sunglasses-blue", "name": "Blue Lens Sunglasses", "category": "accessories", "price": 6500, "detail": "Round frame, tinted lens", "sizes": ["One Size"], "colors": ["Blue"], "img": "acc-sunglasses-blue"}, {"id": "acc-sunglasses-rose", "name": "Rose Lens Sunglasses", "category": "accessories", "price": 6500, "detail": "Oversized frame, tinted lens", "sizes": ["One Size"], "colors": ["Rose"], "img": "acc-sunglasses-rose"}], "LOOKS": [{"n": 1, "title": "Tan Jacket, Black Jeans", "note": "The tan jacket over a black top and black jeans.", "img": "look01", "pieces": ["coat-tan"]}, {"n": 2, "title": "The Camel Line", "note": "The camel overcoat over dark trousers, finished with a brown shoe.", "img": "look02", "pieces": ["coat-camel", "shoe-brown-derby"]}, {"n": 3, "title": "The Black Suit", "note": "The black suit, a white shirt and a red tie.", "img": "look03", "pieces": ["suit-black"]}, {"n": 4, "title": "Cream, Head to Toe", "note": "A cream suit, buttoned, with a dark bow tie.", "img": "look04", "pieces": ["suit-cream"]}, {"n": 5, "title": "White Shirt, Black Trouser", "note": "A white shirt and black tie over black trousers.", "img": "look05", "pieces": ["shirt-white"]}, {"n": 6, "title": "The Blue Line", "note": "A checked blue suit worn with a white shirt.", "img": "look06", "pieces": ["suit-blue", "shoe-black-derby"]}], "CATEGORIES": [{"id": "all", "label": "All Pieces"}, {"id": "coats", "label": "Overcoats"}, {"id": "suits", "label": "Suits"}, {"id": "shirts", "label": "Shirts & Knits"}, {"id": "trousers", "label": "Trousers"}, {"id": "shoes", "label": "Shoes"}, {"id": "accessories", "label": "Accessories"}]};
 var PRODUCTS = CATALOG.PRODUCTS, LOOKS = CATALOG.LOOKS, CATEGORIES = CATALOG.CATEGORIES;
 var SHIPPING = 0;
 var GOVERNORATES = ["Cairo","Giza","Alexandria","Qalyubia","Dakahlia","Gharbia","Monufia","Sharqia","Beheira","Kafr El Sheikh","Damietta","Port Said","Ismailia","Suez","Faiyum","Beni Suef","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","North Sinai","South Sinai","Matrouh","New Valley"];
@@ -641,17 +663,17 @@ function viewHome(){
   var pieces=look.pieces.map(byId).filter(Boolean);
   var lookTotal=pieces.reduce(function(s,p){return s+p.price;},0);
   var tiles=[
-    {cat:"coats",label:"Overcoats",img:"coats11"},
-    {cat:"suits",label:"Suits",img:"suits00"},
-    {cat:"shirts",label:"Shirts & Knits",img:"shirts05"},
-    {cat:"trousers",label:"Trousers",img:"trousers09"},
-    {cat:"shoes",label:"Shoes",img:"shoes00"},
-    {cat:"accessories",label:"Accessories",img:"tile-acc"}
+    {cat:"coats",label:"Overcoats",img:"coat-tan"},
+    {cat:"suits",label:"Suits",img:"suit-black"},
+    {cat:"shirts",label:"Shirts & Knits",img:"shirt-white"},
+    {cat:"trousers",label:"Trousers",img:"trouser-chino"},
+    {cat:"shoes",label:"Shoes",img:"shoe-brown-derby"},
+    {cat:"accessories",label:"Accessories",img:"acc-belt-tan"}
   ];
   var h='<section class="wrap hero rise"><div class="hero-grid">'
-    +'<button class="img-zoom" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("coats11")+'" alt="Model in the SAKR camel overcoat" /></button>'
-    +'<button class="img-zoom" data-open="coat-noir" aria-label="Shop the Noir Long Overcoat"><img src="'+imgKey("coats07")+'" alt="Model in the SAKR noir long overcoat" /></button>'
-    +'<button class="img-zoom" data-open="coat-stone" aria-label="Shop the Stone Single-Breasted Coat"><img src="'+imgKey("coats06")+'" alt="Model in the SAKR stone overcoat" /></button>'
+    +'<button class="img-zoom hero-p" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("look02")+'" alt="Model in the SAKR camel overcoat" /></button>'
+    +'<button class="img-zoom hero-p" data-open="coat-tan" aria-label="Shop the Tan Jacket"><img src="'+imgKey("look01")+'" alt="Model in the SAKR tan jacket" /></button>'
+    +'<button class="img-zoom hero-p" data-open="suit-black" aria-label="Shop the Black Suit"><img src="'+imgKey("look03")+'" alt="Model in the SAKR black suit" /></button>'
     +'</div><div class="hero-copy"><p class="season">Autumn Winter 2026</p><div class="rule"></div>'
     +'<h1 class="serif">Cut long.<br /><em>Worn quietly.</em></h1>'
     +'<p style="margin:2rem 0 0"><button class="btn-dark" data-shop="all">Shop the Collection</button></p>'
@@ -1152,6 +1174,142 @@ document.getElementById("footer-shop").innerHTML=CATEGORIES.slice(1).map(functio
 
 routeFromHash();
 render();
+/* ————— MOTION + HEADER ————— */
+(function(){
+  var reduce = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || /[?&]still=1/.test(location.search);
+  document.documentElement.classList.add("js");
+  var lite=false, samples=[], hdr=document.querySelector("header");
+  var lastY=window.scrollY||0, ticking=false;
+
+  function frame(t){
+    if(samples.length<50){ samples.push(t); }
+    else if(samples.length===50){
+      var d=[]; for(var i=1;i<samples.length;i++) d.push(samples[i]-samples[i-1]);
+      d.sort(function(a,b){return a-b;});
+      if((d[Math.floor(d.length*0.5)]||16)>26){ lite=true; document.documentElement.classList.add("motion-lite"); }
+      samples.push(0);
+    }
+  }
+  if(!reduce) requestAnimationFrame(frame);
+
+  function onScroll(){
+    var y=window.scrollY||0, dy=y-lastY; lastY=y;
+    if(hdr){
+      if(y<70){ hdr.classList.remove("hdr-hidden"); hdr.classList.remove("hdr-slim"); }
+      else if(dy>6){ hdr.classList.add("hdr-hidden"); }
+      else if(dy<-6){ hdr.classList.remove("hdr-hidden"); hdr.classList.add("hdr-slim"); }
+    }
+    if(!reduce && !lite){
+      var imgs=document.querySelectorAll(".hero-p img");
+      for(var i=0;i<imgs.length;i++){
+        var el=imgs[i], r=el.getBoundingClientRect();
+        if(r.bottom>0 && r.top<window.innerHeight){
+          var off=Math.max(-30,Math.min(30,(r.top-innerHeight*0.35)*0.05));
+          el.style.transform="translate3d(0,"+off.toFixed(2)+"px,0)";
+        }
+      }
+    }
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  window.addEventListener("resize",function(){ onScroll(); },{passive:true});
+
+  function countUp(el){
+    var to=parseInt(el.getAttribute("data-count"),10)||0, t0=null, dur=900;
+    function step(t){
+      if(!t0) t0=t;
+      var k=Math.min(1,(t-t0)/dur);
+      el.textContent=String(Math.round(to*(1-Math.pow(1-k,2))));
+      if(k<1) requestAnimationFrame(step); else el.textContent=String(to);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var KF={
+    line:[{transform:"translateY(112%)"},{transform:"translateY(0)"}],
+    card:[{opacity:0,transform:"translateY(20px)"},{opacity:1,transform:"translateY(0)"}],
+    img:[{clipPath:"inset(12% 5% 12% 5%)",transform:"scale(1.06)"},{clipPath:"inset(0% 0% 0% 0%)",transform:"scale(1)"}],
+    band:[{transform:"translateY(100%)"},{transform:"translateY(0)"}],
+    block:[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],
+    mask:[{clipPath:"inset(0 0 100% 0)",transform:"translateY(6px)"},{clipPath:"inset(0 0 -2% 0)",transform:"translateY(0)"}]
+  };
+  var DUR={line:950,card:700,img:1000,band:1050,block:900,mask:950};
+  var GAP={line:85,card:55,img:0,band:110,block:0,mask:0};
+
+  function reveal(el){
+    if(el.__rv) return; el.__rv=1;
+    if(el.hasAttribute("data-count")) countUp(el);
+    if(reduce||lite||!el.animate) return;
+    var kind=el.getAttribute("data-kind")||"block";
+    var i=parseInt(el.getAttribute("data-i")||"0",10)||0;
+    try{ el.animate(KF[kind]||KF.block,{duration:DUR[kind]||900,delay:i*(GAP[kind]||0),easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"}); }catch(e){}
+  }
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){ if(entries[i].isIntersecting){ reveal(entries[i].target); io.unobserve(entries[i].target); } }
+  },{rootMargin:"0px 0px -6% 0px",threshold:0.06}) : null;
+
+  function splitLines(el){
+    if(el.getAttribute("data-lines")) return;
+    if(!/<br/i.test(el.innerHTML)) return;
+    el.setAttribute("data-lines","1");
+    var parts=el.innerHTML.split(/<br\s*\/?>/i);
+    if(parts.length<2) parts=[el.innerHTML];
+    var out="";
+    for(var i=0;i<parts.length;i++) out+='<span class="rv-line"><span>'+parts[i]+'</span></span>';
+    el.innerHTML=out;
+  }
+
+  function addBands(root){
+    var spots=["look-band","house-grid"];
+    for(var s=0;s<spots.length;s++){
+      var sec=root.querySelector("."+spots[s]); if(!sec) continue;
+      var prev=sec.previousElementSibling;
+      if(prev && prev.classList && prev.classList.contains("motion-band")) continue;
+      var b=document.createElement("div");
+      b.className="motion-band"; b.setAttribute("aria-hidden","true");
+      b.innerHTML="<span data-kind='band' data-i='0'></span><span data-kind='band' data-i='1'></span><span data-kind='band' data-i='2'></span>";
+      sec.parentNode.insertBefore(b,sec);
+    }
+  }
+
+  window.initMotion=function(){
+    var root=document.getElementById("app"); if(!root) return;
+    var heads=root.querySelectorAll("h1:not(.lks-title),h2");
+    for(var i=0;i<heads.length;i++){ splitLines(heads[i]); if(!heads[i].getAttribute("data-lines")){ heads[i].setAttribute("data-kind","mask"); heads[i].setAttribute("data-i","0"); } }
+    var lines=root.querySelectorAll(".rv-line");
+    for(var L=0;L<lines.length;L++){ lines[L].setAttribute("data-kind","line"); lines[L].setAttribute("data-i",String(L%4)); }
+    var cards=root.querySelectorAll(".card,.lks-pieces li,.lks-rail button,.tile");
+    for(var c=0;c<cards;c++){ cards[c].setAttribute("data-kind","card"); cards[c].setAttribute("data-i",String(c%8)); }
+    var imgs=root.querySelectorAll(".ph img,.product-ph img,.lks-stage img,.tile img,.hero-grid button,.house-grid .ph img,.look-grid .ph img");
+    for(var g=0;g<imgs.length;g++){ imgs[g].setAttribute("data-kind","img"); imgs[g].setAttribute("data-i","0"); }
+    var stats=root.querySelectorAll(".stats .v");
+    for(var k2=0;k2<stats.length;k2++){
+      var n=parseInt(stats[k2].textContent,10);
+      if(!isNaN(n)){ stats[k2].setAttribute("data-count",String(n)); stats[k2].textContent="0"; }
+    }
+    if(!reduce) addBands(root);
+    var items=root.querySelectorAll("[data-kind]");
+    if(reduce||lite){ for(var a=0;a<items.length;a++) reveal(items[a]); return; }
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      for(var j=0;j<items.length;j++){
+        var el=items[j], r=el.getBoundingClientRect();
+        if(r.top<innerHeight*0.94 && r.bottom>-40) reveal(el);
+        else if(io) io.observe(el);
+        else reveal(el);
+      }
+      onScroll();
+    });});
+  };
+  window.addEventListener("load",function(){ try{ window.initMotion(); }catch(e){} });
+  if(typeof render==="function"){
+    var baseRender=render;
+    render=function(){ baseRender.apply(null,arguments); try{ window.initMotion(); }catch(e){} };
+  }
+})();
+
 </script>
 </body>
 </html>
