@@ -1005,7 +1005,7 @@ function renderDrawer(){
       +'<button class="continue" data-close-drawer>Continue shopping</button>'
       +'<p class="cod-note">Design sample — nothing is charged<br />Your bag is saved on this device only</p></div>';
   }
-  root.innerHTML='<div class="drawer-wrap" role="dialog" aria-label="Shopping bag">'
+  root.innerHTML='<div class="drawer-wrap" role="dialog" aria-modal="true" aria-label="Shopping bag">'
     +'<button class="drawer-scrim fade-in" data-close-drawer aria-label="Close bag"></button>'
     +'<aside class="drawer drawer-in"><div class="drawer-head"><h2>Your Bag ('+cartCount()+")</h2>"
     +'<button class="close" data-close-drawer aria-label="Close bag">'+I.x+"</button></div>"
@@ -1285,7 +1285,7 @@ render();
     var lines=root.querySelectorAll(".rv-line");
     for(var L=0;L<lines.length;L++){ lines[L].setAttribute("data-kind","line"); lines[L].setAttribute("data-i",String(L%4)); }
     var cards=root.querySelectorAll(".card,.lks-pieces li,.lks-rail button,.tile");
-    for(var c=0;c<cards;c++){ cards[c].setAttribute("data-kind","card"); cards[c].setAttribute("data-i",String(c%8)); }
+    for(var c=0;c<cards.length;c++){ cards[c].setAttribute("data-kind","card"); cards[c].setAttribute("data-i",String(c%8)); }
     var imgs=root.querySelectorAll(".ph img,.product-ph img,.lks-stage img,.tile img,.hero-grid button,.house-grid .ph img,.look-grid .ph img");
     for(var g=0;g<imgs.length;g++){ imgs[g].setAttribute("data-kind","img"); imgs[g].setAttribute("data-i","0"); }
     var stats=root.querySelectorAll(".stats .v");
