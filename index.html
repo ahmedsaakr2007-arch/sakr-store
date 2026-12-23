@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>SAKR — Menswear · Cairo</title>
-<meta name="description" content="SAKR — luxury menswear tailored in Cairo. Overcoats, suits, shirts & knits, trousers, shoes and accessories. Autumn Winter 2026." />
+<title>SAKR — a menswear design sample</title>
+<meta name="description" content="SAKR — a design sample of a menswear storefront. Overcoats, suits, shirts and knits, trousers, shoes and accessories. Nothing here is for sale." />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#fbfaf8; --surface:#ffffff; --stone:#f1ede6; --text:#16130e; --dim:#7a7264;
-  --border:#e6e0d4; --camel:#8a6135; --on-accent:#fbfaf8;
+  --bg:#ffffff; --surface:#fafaf9; --stone:#f4f4f2; --text:#16130e; --dim:#6f6d68;
+  --border:#e8e7e3; --camel:#8a6135; --on-accent:#ffffff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -49,8 +49,56 @@ img{display:block;max-width:100%}
 .fade-in{animation:fade-in .3s ease both}
 @media(prefers-reduced-motion:reduce){.rise,.drawer-in,.fade-in{animation:none}.img-zoom img{transition:none}}
 
+.link-quiet{border:0;border-bottom:1px solid var(--text);padding:.35rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;width:auto;min-height:0;background:none;color:inherit}
+.link-quiet:hover{color:var(--camel);border-color:var(--camel)}
+
+/* look slides */
+.lks{padding-top:1.25rem;padding-bottom:2.5rem}
+.lks-season{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin:0 0 1.25rem}
+.lks-body{display:flex;flex-direction:column;gap:1.25rem}
+.lks-left{display:contents}
+.lks-stage{order:1;margin:0;display:flex;justify-content:center;align-items:center;min-height:0}
+.lks-stage img{display:block;width:auto;max-width:100%;max-height:56vh;object-fit:contain}
+.lks-caption{order:2;min-width:0}
+.lks-rail{order:3;display:flex;gap:.75rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
+.lks-rail::-webkit-scrollbar{display:none}
+.lks-rail button{padding:0;min-height:0;width:2.6rem;flex:0 0 auto;opacity:.4;transition:opacity .2s ease}
+.lks-rail button:hover,.lks-rail button[aria-current="true"]{opacity:1}
+.lks-rail img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.lks-rl{display:block;margin-top:.3rem;font-size:8px;letter-spacing:.2em;color:var(--dim);text-align:left}
+.lks-pieces{order:4;list-style:none;margin:0;padding:0;display:flex;gap:.9rem;overflow-x:auto;scrollbar-width:none}
+.lks-pieces::-webkit-scrollbar{display:none}
+.lks-pieces li{flex:0 0 auto;width:4.25rem}
+.lks-pieces button{padding:0;min-height:0;display:block;width:100%}
+.lks-pieces img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--stone)}
+.lks-pieces .lb{display:block;margin-top:.35rem;font-size:8px;line-height:1.45;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left}
+.lks-pieces .pp{display:block;margin-top:.15rem;font-size:9px;letter-spacing:.1em;color:var(--text);text-align:left}
+.lks-look{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin:0}
+.lks-title{font-size:1.375rem;font-style:italic;font-weight:300;margin:.4rem 0 0}
+.lks-note{margin:.5rem 0 0;max-width:26rem;font-size:13px;line-height:1.65;color:var(--dim)}
+.lks-add{margin-top:.9rem;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;width:auto;min-height:0;background:none;color:inherit;white-space:nowrap}
+.lks-add:hover{color:var(--camel);border-color:var(--camel)}
+.lks-pager{order:5;display:flex;align-items:center;gap:1rem;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.lks-pager button{padding:.25rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--text);min-height:0;background:none;border:0}
+.lks-pager button:hover{color:var(--camel)}
+@media(min-width:900px){
+  .lks{padding-top:2rem;padding-bottom:5rem}
+  .lks-season{margin-bottom:2rem}
+  .lks-body{display:grid;grid-template-columns:12rem minmax(0,1fr) 9rem;gap:0 2.5rem;
+    align-items:stretch;min-height:calc(100vh - 12rem)}
+  .lks-left{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;min-height:0}
+  .lks-stage{align-self:center}
+  .lks-stage img{max-height:calc(100vh - 16rem);-webkit-box-reflect:below 2px linear-gradient(transparent 72%,rgba(0,0,0,.09))}
+  .lks-rail{order:1;flex-direction:column;overflow:visible;overflow-y:auto;gap:.7rem;flex:0 1 auto}
+  .lks-rail button{width:2.7rem}
+  .lks-caption{order:2;margin-top:auto}
+  .lks-pager{order:3}
+  .lks-pieces{flex-direction:column;overflow:visible;gap:.9rem;align-self:center;justify-self:end}
+  .lks-pieces li{width:6rem}
+}
+
 /* header */
-header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);background:rgba(251,250,248,.95);backdrop-filter:blur(8px)}
+header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
 .header-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:.75rem;padding-bottom:.75rem}
 .nav-desktop{display:none;gap:1.75rem;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .nav-desktop button:hover{color:var(--camel)}
@@ -68,11 +116,12 @@ header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);ba
 @media(min-width:1024px){.nav-desktop{display:flex}.nav-mobile{display:none}.logo{justify-self:center;text-align:center}}
 
 /* hero */
-.hero{padding-top:1.5rem}
-.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:.5rem}
+.hero{padding-top:2.5rem}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:1rem;max-width:64rem;margin:0 auto}
 .hero-grid button{padding:0;min-height:0}
-.hero-grid img{width:100%;aspect-ratio:3/4.4;object-fit:cover;object-position:top}
-@media(min-width:640px){.hero-grid{gap:1.5rem}.hero-grid img{aspect-ratio:3/4}}
+.hero-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+@media(max-width:639px){.hero-grid{grid-template-columns:1fr;gap:.9rem;max-width:26rem;margin:0 auto}.hero-grid img{aspect-ratio:3/4;object-position:center}}
+@media(min-width:640px){.hero-grid{gap:2.5rem}.hero-grid img{aspect-ratio:4/5}}
 .hero-copy{padding:2.5rem 0;text-align:center}
 @media(min-width:640px){.hero-copy{padding:3.5rem 0}}
 .hero-copy .season{font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin:0}
@@ -97,7 +146,7 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .tile{position:relative;text-align:left;padding:0;min-height:0}
 .tile img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;
-  background:linear-gradient(to top,rgba(0,0,0,.55),transparent);color:#fff;padding:2.5rem 1rem .75rem}
+  background:linear-gradient(to top,rgba(0,0,0,.74),rgba(0,0,0,.34) 55%,transparent);color:#fff;padding:2.5rem 1rem .85rem}
 .tile .cap .name{display:block;font-size:1.5rem;font-weight:300}
 .tile .cap .n{font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
 
@@ -107,19 +156,21 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 @media(min-width:1024px){.grid-products{grid-template-columns:repeat(4,1fr)}}
 .card{display:flex;flex-direction:column}
 .card .ph{position:relative;background:var(--stone)}
-.card .ph>button{display:block;width:100%;padding:0;min-height:0}
-.card .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
-.tag{position:absolute;top:.75rem;left:.75rem;background:rgba(251,250,248,.9);padding:.25rem .625rem;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
+.card .ph>button[data-open]{display:block;width:100%;padding:0;min-height:0}
+.card .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.tag{position:absolute;top:.75rem;left:.75rem;background:rgba(255,255,255,.92);padding:.25rem .625rem;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
 .tag-save{position:absolute;top:2.5rem;left:.75rem;background:var(--camel);color:#fff;padding:.25rem .625rem;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
-.wish-btn{position:absolute;top:.5rem;right:.5rem;border-radius:999px;background:rgba(251,250,248,.85);padding:.5rem;display:inline-flex}
+.wish-btn{position:absolute;top:.75rem;right:.75rem;border-radius:999px;background:rgba(255,255,255,.92);padding:.5rem;display:inline-flex;width:auto;min-height:0;line-height:0}
 .card .name-btn{margin-top:.75rem;text-align:left;min-height:0}
 .card .name-btn .nm{display:block;font-size:19px;line-height:1.25}
 .card .name-btn .dt{display:block;margin-top:.125rem;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.card .price{margin-top:.375rem;display:flex;align-items:baseline;gap:.5rem;font-size:14px}
+.card .price{margin-top:.375rem;display:flex;align-items:baseline;gap:.5rem;font-size:12px}
 .card .price .cur{letter-spacing:.14em}
 .card .price .was{color:var(--dim);text-decoration:line-through}
-.card .add{margin-top:.75rem;border:1px solid var(--text);padding:.625rem 0;font-size:11px;letter-spacing:.28em;text-transform:uppercase;width:100%}
-.card .add:hover{background:var(--text);color:var(--on-accent)}
+.card .add{margin-top:.5rem;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;width:auto;align-self:flex-start;min-height:0;opacity:0;visibility:hidden;transition:opacity .18s ease}
+.card:hover .add,.card:focus-within .add{opacity:1;visibility:visible}
+.card .add:hover{color:var(--camel);border-color:var(--camel)}
+@media(hover:none){.card .add{opacity:1;visibility:visible}}
 
 /* look teaser + looks */
 .look-band{background:var(--stone)}
@@ -138,8 +189,8 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .piece-row .pr{letter-spacing:.14em;white-space:nowrap}
 .look-actions{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem}
 .look-article{display:grid;gap:2rem}
-@media(min-width:1024px){.look-article{grid-template-columns:1fr 1fr;gap:4rem}.look-article.flip .ph{order:2}.look-article.flip .look-copy{order:1}}
-.looks-stack{display:flex;flex-direction:column;gap:5rem;margin-top:3rem}
+@media(min-width:1024px){.look-article{grid-template-columns:1fr 1fr;gap:6rem;padding:1rem 0}.look-article.flip .ph{order:2}.look-article.flip .look-copy{order:1}}
+.looks-stack{display:flex;flex-direction:column;gap:9rem;margin-top:4rem}
 .piece-item{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
 .piece-item img{width:3rem;height:4rem;object-fit:cover;object-position:top}
 .piece-item .info{flex:1;text-align:left;min-height:0}
@@ -178,12 +229,13 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chip{padding:.5rem 1rem;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--border)}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--on-accent);border-color:var(--text)}
-.toolbar-right{display:flex;gap:.75rem}
+.toolbar-right{display:flex;flex-wrap:wrap;gap:.75rem}
 .search-box{display:flex;flex:1;align-items:center;gap:.5rem;border:1px solid var(--border);padding:0 .75rem}
-@media(min-width:1024px){.search-box{width:14rem;flex:none}}
+@media(min-width:1024px){.search-box{width:18rem;flex:none}}
 .search-box input{width:100%;background:transparent;border:0;padding:.625rem 0;font-size:14px;font-family:inherit;color:inherit}
 .sort-select{border:1px solid var(--border);background:transparent;padding:.625rem .75rem;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit;color:inherit}
 .result-count{margin-top:1.25rem;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:639px){.toolbar-right{flex-wrap:wrap}.toolbar .search-box{flex:1 1 100%;width:100%}}
 .empty{padding:5rem 0;text-align:center}
 .empty .big{font-size:1.875rem;font-weight:300;margin:0}
 .empty p{color:var(--dim)}
@@ -193,12 +245,12 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .product-grid{margin-top:1.5rem;display:grid;gap:2.5rem}
 @media(min-width:1024px){.product-grid{grid-template-columns:1fr 1fr;gap:4rem}}
 .product-ph{position:relative;background:var(--stone)}
-.product-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.product-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
 .product-ph .tag{top:1rem;left:1rem;padding:.375rem .75rem;font-size:10px}
 .product-info h1{font-size:3rem;line-height:1.15;font-weight:300;margin:.5rem 0 0}
 .product-info .dt{margin-top:.25rem;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .product-price{margin-top:1.25rem;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
-.product-price .cur{font-size:1.5rem;letter-spacing:.14em}
+.product-price .cur{font-size:1.125rem;letter-spacing:.14em}
 .product-price .was{color:var(--dim);text-decoration:line-through}
 .save-badge{background:var(--camel);color:#fff;padding:.25rem .5rem;font-size:10px;letter-spacing:.28em;text-transform:uppercase}
 .opt-group{margin-top:2rem}
@@ -215,10 +267,10 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .qty{display:flex;align-items:center;border:1px solid var(--border)}
 .qty button{padding:.375rem .875rem;font-size:16px}
 .qty .n{min-width:1.5rem;text-align:center;font-size:14px}
-.buy-row .add-bag{flex:1;background:var(--text);color:var(--on-accent);padding:1rem .5rem;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.buy-row .add-bag{flex:0 1 auto;background:var(--text);color:var(--on-accent);padding:1rem 1.5rem;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 .buy-row .wish-sq{border:1px solid var(--border);padding:0 1rem;display:inline-flex;align-items:center}
-.buy-now{margin-top:.75rem;width:100%;border:1px solid var(--text);padding:1rem 0;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
-.buy-now:hover{background:var(--text);color:var(--on-accent)}
+.buy-now{margin-top:1.25rem;width:auto;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;background:none}
+.buy-now:hover{color:var(--camel);border-color:var(--camel)}
 .product-desc{margin-top:2rem;line-height:1.65;color:var(--dim)}
 .accordions{margin-top:2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .accordions details{padding:1rem 0}
@@ -263,7 +315,7 @@ input:focus,select:focus{outline:none;border-color:var(--text)}
 .trow.bold .v{font-weight:500}
 
 /* honest public-copy note */
-.public-note{border:1px solid var(--camel);background:#faf4ea;padding:1rem 1.25rem;font-size:14px;line-height:1.65}
+.public-note{border:1px solid var(--border);border-left:2px solid var(--camel);background:var(--surface);padding:1rem 1.25rem;font-size:14px;line-height:1.65;text-align:left}
 .public-note strong{letter-spacing:.14em;text-transform:uppercase;font-size:11px;display:block;margin-bottom:.25rem}
 
 /* order view */
@@ -303,7 +355,7 @@ input:focus,select:focus{outline:none;border-color:var(--text)}
 .my-orders{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
 
 /* footer */
-footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--stone)}
+footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surface)}
 .footer-grid{display:grid;gap:2.5rem;padding-top:3.5rem;padding-bottom:3.5rem}
 @media(min-width:1024px){.footer-grid{grid-template-columns:repeat(4,1fr)}}
 .footer-logo{font-size:1.875rem;font-weight:300;letter-spacing:.42em;margin:0}
@@ -372,7 +424,7 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--stone
     </nav>
     <button class="logo" data-nav="home" aria-label="SAKR home">
       <span class="word serif">SAKR</span>
-      <span class="sub">— Menswear · Cairo —</span>
+      <span class="sub">— Design Sample —</span>
     </button>
     <div class="header-icons">
       <button class="icon-btn" data-nav="search" aria-label="Search the collection"></button>
@@ -396,8 +448,8 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--stone
   <div class="wrap footer-grid">
     <div>
       <p class="footer-logo serif">SAKR</p>
-      <p class="footer-sub">Menswear — Cairo</p>
-      <p class="footer-blurb">Long coats, quiet suits and Egyptian cotton. Tailored in Cairo, worn everywhere.</p>
+      <p class="footer-sub">A design sample</p>
+      <p class="footer-blurb">A design sample of a menswear house: long coats, quiet suits, and the layout they were built to test.</p>
     </div>
     <nav aria-label="Shop">
       <p class="footer-h">Shop</p>
@@ -410,23 +462,21 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--stone
         <li><button data-nav="track">Track Your Order</button></li>
         <li><button data-nav="wishlist">Wishlist</button></li>
       </ul>
-      <p class="footer-note">Cash on delivery across Egypt.<br />14-day returns, courier arranged.</p>
     </nav>
     <div>
       <p class="footer-h">Contact</p>
       <ul class="footer-links">
         <li><a href="mailto:ahmedsaakr2007@gmail.com">ahmedsaakr2007@gmail.com</a></li>
-        <li><a href="tel:+201023596890">+20 102 359 6890</a></li>
-        <li><a href="https://wa.me/201023596890" rel="noopener">WhatsApp</a></li>
       </ul>
-      <p class="footer-note">Studio in Cairo, Egypt.<br />No walk-in shop — questions and orders by message.</p>
+      <p class="footer-note">Design sample by Ahmed Sakr.<br />Not a shop — no orders are taken here.</p>
     </div>
   </div>
   <div class="footer-public">
-    <strong>This is a design sample of SAKR, not a live shop.</strong>
-    Your bag, wishlist and orders are saved only on this device — they are not sent anywhere, and no order or payment is placed from this page.
+    <strong>This is a design sample, not a shop.</strong>
+    The products are illustrative and the photography is licensed stock. Nothing is sold here, so there are no terms, no privacy policy and no shipping policy to honour.
+    Your bag, wishlist and preview checkouts are saved only on this device and are never sent anywhere.
   </div>
-  <div class="footer-base">SAKR — Menswear · Cairo · Autumn Winter 2026</div>
+  <div class="footer-base">SAKR — Design sample · Autumn Winter 2026</div>
 </footer>
 
 <div id="drawer-root"></div>
@@ -436,9 +486,9 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--stone
 /* SAKR public copy — same collection as the store, no accounts and no server.
    Bag, wishlist and orders live in this browser only (localStorage), which the
    page states openly in the footer, at checkout and on the tracking page. */
-var CATALOG = {"PRODUCTS":[{"id":"coat-camel","name":"Camel Wool Overcoat","category":"coats","price":24500,"detail":"Double-breasted, long fit","description":"A study in proportion and warmth. Cut long and fluid from double-faced camel wool, with hand-finished lapels and a silhouette that moves like architecture.","fabric":"100% double-faced wool","sizes":["48","50","52","54","56"],"colors":["Camel","Sand","Charcoal"],"img":"coats11","tag":"Icon"},{"id":"coat-noir","name":"Noir Long Overcoat","category":"coats","price":26900,"detail":"Double-breasted, floor-skimming","description":"Black on black, worn over a turtleneck. The longest line in the collection — quiet, absolute, unmistakable.","fabric":"Wool and cashmere blend","sizes":["48","50","52","54","56"],"colors":["Noir","Charcoal"],"img":"coats07","tag":"New In"},{"id":"coat-stone","name":"Stone Single-Breasted Coat","category":"coats","price":21900,"detail":"Soft shoulder, two-button","description":"Pale stone wool with a soft, unstructured shoulder. Tailoring that breathes — made for Cairo evenings that turn cool.","fabric":"100% virgin wool","sizes":["48","50","52","54","56"],"colors":["Stone","Camel","Grey"],"img":"coats06"},{"id":"coat-charcoal","name":"Charcoal Herringbone Coat","category":"coats","price":23400,"detail":"Herringbone weave, peak lapel","description":"Charcoal herringbone with a sharp peak lapel. Worn open over black knitwear, it reads as one continuous line.","fabric":"Herringbone wool","sizes":["48","50","52","54","56"],"colors":["Charcoal","Noir"],"img":"coats02"},{"id":"coat-pinstripe","name":"Check Wool Overcoat","category":"coats","price":25800,"compareAt":28900,"detail":"Chalk check, velvet collar","description":"The Chesterfield, redrawn. Chalk check wool, flap pockets and a collar that frames the face like a portrait.","fabric":"Checked wool flannel","sizes":["48","50","52","54","56"],"colors":["Charcoal Check","Navy Check"],"img":"coats00"},{"id":"coat-taupe","name":"Taupe Short Overcoat","category":"coats","price":18700,"detail":"Cropped length, double-breasted","description":"A shorter, sharper coat in warm taupe. Double-breasted with a high collar — the city coat, distilled.","fabric":"Wool twill","sizes":["48","50","52","54","56"],"colors":["Taupe","Camel"],"img":"coats10"},{"id":"coat-sahara","name":"Sahara Wrap Coat","category":"coats","price":27600,"detail":"Wide lapel, belted waist","description":"Named for desert light. Generous lapels, a wrapped waist and camel wool heavy enough to hold its shape for a decade.","fabric":"100% camel wool","sizes":["48","50","52","54","56"],"colors":["Camel","Sand"],"img":"coats09","tag":"Limited"},{"id":"suit-navy","name":"Midnight Navy Suit","category":"suits","price":28900,"detail":"Two-button, half-canvas","description":"Our signature suit in midnight navy. Half-canvas construction, natural shoulder, trousers cut with a clean break.","fabric":"Super 130s wool","sizes":["48","50","52","54","56"],"colors":["Midnight Navy","Charcoal","Noir"],"img":"suits00","tag":"Icon"},{"id":"suit-royal","name":"Royal Blue Suit","category":"suits","price":26400,"detail":"Single-button, peak lapel","description":"A deeper, richer blue for evenings. One button, peak lapel, and a waist suppressed just enough.","fabric":"Wool and silk blend","sizes":["48","50","52","54","56"],"colors":["Royal Blue","Navy"],"img":"suits04"},{"id":"suit-azure","name":"Azure Wool Suit","category":"suits","price":24700,"detail":"Two-button, slim trouser","description":"Bright azure wool with a matte finish. Boardroom by day, celebration by night — the suit does both.","fabric":"100% merino wool","sizes":["48","50","52","54","56"],"colors":["Azure","Navy","Grey"],"img":"suits05"},{"id":"suit-midnight","name":"Grey Check Three-Piece","category":"suits","price":32800,"detail":"Jacket, waistcoat, trouser","description":"Three pieces, one intention. The waistcoat is cut close, the jacket longer — formality without stiffness.","fabric":"Super 140s wool","sizes":["48","50","52","54","56"],"colors":["Grey Check","Charcoal"],"img":"suits07","tag":"New In"},{"id":"suit-noir","name":"Noir Evening Suit","category":"suits","price":31500,"detail":"Slim lapel, evening cut","description":"Pure black, cut slim and worn with a white shirt and black tie. The uniform of after dark.","fabric":"Wool barathea","sizes":["48","50","52","54","56"],"colors":["Noir"],"img":"suits09"},{"id":"suit-charcoal","name":"Charcoal Boardroom Suit","category":"suits","price":27900,"compareAt":31000,"detail":"Two-button, ticket pocket","description":"Charcoal flannel with a ticket pocket and horn buttons. Authority, tailored rather than announced.","fabric":"Wool flannel","sizes":["48","50","52","54","56"],"colors":["Charcoal","Grey","Navy"],"img":"suits10"},{"id":"suit-grey","name":"Dove Grey Suit","category":"suits","price":25600,"detail":"Soft construction, patch pocket","description":"Dove grey with soft, almost Neapolitan construction. Worn with loafers and no tie, it is summer tailoring at its calmest.","fabric":"Wool and linen blend","sizes":["48","50","52","54","56"],"colors":["Dove Grey","Stone"],"img":"suits11"},{"id":"shirt-poplin","name":"White Poplin Shirt","category":"shirts","price":5900,"detail":"Spread collar, mother-of-pearl","description":"Crisp Egyptian cotton poplin with mother-of-pearl buttons. The foundation every SAKR suit is cut around.","fabric":"Egyptian cotton poplin","sizes":["S","M","L","XL","XXL"],"colors":["White","Sky","Ivory"],"img":"shirts00","tag":"Essential"},{"id":"shirt-twill","name":"Ivory Twill Shirt","category":"shirts","price":6400,"detail":"Cutaway collar, slim fit","description":"Ivory cotton twill with a cutaway collar made to sit under a tie knot or stand alone, open at the neck.","fabric":"Cotton twill","sizes":["S","M","L","XL","XXL"],"colors":["Ivory","White"],"img":"shirts01"},{"id":"knit-ivory","name":"Ivory Knit Polo","category":"shirts","price":7800,"detail":"Fine merino, ribbed cuff","description":"Ivory ribbed merino, knitted fine enough to layer under a coat and warm enough to stand alone.","fabric":"Merino wool blend","sizes":["S","M","L","XL","XXL"],"colors":["Ivory","Camel","Charcoal"],"img":"shirts05","tag":"Icon"},{"id":"knit-noir","name":"Noir Turtleneck","category":"shirts","price":7200,"detail":"Fine-gauge merino","description":"Black fine-gauge merino with a clean roll neck. Half of every great winter look starts here.","fabric":"Fine-gauge merino","sizes":["S","M","L","XL","XXL"],"colors":["Noir","Charcoal"],"img":"shirts03"},{"id":"knit-charcoal","name":"Sage Roll-Neck","category":"shirts","price":6900,"detail":"Brushed wool, relaxed fit","description":"Brushed wool in a soft sage, slightly relaxed through the body. Softness with structure.","fabric":"Brushed lambswool","sizes":["S","M","L","XL","XXL"],"colors":["Sage","Olive","Grey"],"img":"shirts04"},{"id":"knit-grey","name":"Grey Melange Knit","category":"shirts","price":6600,"detail":"Melange yarn, ribbed cuff","description":"Grey melange yarn gives the surface depth; ribbed cuffs keep the line clean under a jacket sleeve.","fabric":"Wool melange","sizes":["S","M","L","XL","XXL"],"colors":["Grey Melange","Stone"],"img":"shirts07"},{"id":"knit-cocoa","name":"Cocoa Cable Knit","category":"shirts","price":7100,"compareAt":7900,"detail":"Cable knit, crew neck","description":"Deep cocoa brown — the warm alternative to black, made to sit under camel and taupe coats.","fabric":"Lambswool cable","sizes":["S","M","L","XL","XXL"],"colors":["Cocoa","Camel"],"img":"shirts08"},{"id":"trouser-navy","name":"Navy Wool Trousers","category":"trousers","price":8400,"detail":"Flat front, tapered leg","description":"Navy wool with a flat front and a gentle taper. The trouser that finishes the midnight suit — or stands alone.","fabric":"100% wool","sizes":["30","32","34","36","38"],"colors":["Navy","Charcoal","Noir"],"img":"trousers00"},{"id":"trouser-charcoal","name":"Charcoal Tailored Trousers","category":"trousers","price":7900,"detail":"Creased front, slim leg","description":"Charcoal, creased sharp down the front. Cut slim without ever looking tight.","fabric":"Wool twill","sizes":["30","32","34","36","38"],"colors":["Charcoal","Grey"],"img":"trousers01"},{"id":"trouser-grey","name":"Sand Flannel Trousers","category":"trousers","price":8200,"detail":"Flannel, side adjusters","description":"Sand flannel with side adjusters instead of belt loops, the tailor's detail kept.","fabric":"Wool flannel","sizes":["30","32","34","36","38"],"colors":["Sand","Stone","Grey"],"img":"trousers02","tag":"Essential"},{"id":"trouser-noir","name":"Noir Evening Trousers","category":"trousers","price":8800,"detail":"Slim, satin stripe","description":"Black evening trousers with a tonal satin stripe. Made for the noir suit and the hours after midnight.","fabric":"Wool barathea","sizes":["30","32","34","36","38"],"colors":["Noir"],"img":"trousers03"},{"id":"trouser-taupe","name":"Taupe Pleated Trousers","category":"trousers","price":9200,"detail":"Double pleat, high rise","description":"High-rise and double-pleated in warm taupe. Volume through the leg, discipline at the waist.","fabric":"Wool and linen","sizes":["30","32","34","36","38"],"colors":["Taupe","Stone","Camel"],"img":"trousers07","tag":"New In"},{"id":"trouser-pleated-grey","name":"Pleated Wool Trousers","category":"trousers","price":9200,"detail":"High-rise, wide leg","description":"The trouser from LOOK 03. Pleated, wide and fluid — proportion is the whole point.","fabric":"100% wool","sizes":["30","32","34","36","38"],"colors":["Taupe","Stone","Grey"],"img":"trousers09","tag":"Icon"},{"id":"trouser-stone","name":"Stone Wide Trousers","category":"trousers","price":8600,"compareAt":9600,"detail":"Wide leg, cropped hem","description":"Stone wool, wide through the leg and cropped just above the shoe. Modern tailoring, calmly done.","fabric":"Wool blend","sizes":["30","32","34","36","38"],"colors":["Stone","Grey"],"img":"trousers10"},{"id":"shoe-penny-cognac","name":"Cognac Penny Loafers","category":"shoes","price":11600,"detail":"Hand-finished calf leather","description":"Cognac calf leather, hand-finished and burnished at the toe. The loafer the camel coat was made for.","fabric":"Calf leather, leather sole","sizes":["40","41","42","43","44","45","46"],"colors":["Cognac","Dark Brown","Noir"],"img":"shoes00","tag":"Icon"},{"id":"shoe-loafer-dark","name":"Dark Brown Loafers","category":"shoes","price":10900,"detail":"Soft construction, suede-lined","description":"Dark brown, soft as a slipper and structured as a dress shoe. Worn sockless or not at all.","fabric":"Calf leather","sizes":["40","41","42","43","44","45","46"],"colors":["Dark Brown","Cognac"],"img":"shoes01"},{"id":"shoe-loafer-tan","name":"Tan Apron Loafers","category":"shoes","price":11200,"detail":"Apron toe, stacked heel","description":"Tan leather with a hand-stitched apron toe. Lightens navy, warms grey, completes camel.","fabric":"Calf leather, stacked heel","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Cognac"],"img":"shoes02"},{"id":"shoe-penny-light","name":"Sand Penny Loafers","category":"shoes","price":10400,"detail":"Pale tan, unlined","description":"Pale sand leather, unlined for summer. The lightest shoe in the house.","fabric":"Unlined calf leather","sizes":["40","41","42","43","44","45","46"],"colors":["Sand","Tan"],"img":"shoes03"},{"id":"shoe-loafer-walnut","name":"Walnut Brogues","category":"shoes","price":11800,"compareAt":13200,"detail":"Walnut patina, Goodyear welt","description":"Walnut patina over a Goodyear welt — resoleable, repairable, made to be kept for years.","fabric":"Patinated calf, Goodyear welt","sizes":["40","41","42","43","44","45","46"],"colors":["Walnut","Dark Brown"],"img":"shoes04"},{"id":"shoe-driving","name":"Lug-Sole Loafers","category":"shoes","price":9600,"detail":"Chunky rubber sole, contrast welt","description":"The weekend loafer. A lugged rubber sole under a soft calf upper, with zero formality required.","fabric":"Soft calf leather","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Dark Brown","Navy"],"img":"shoes05"},{"id":"shoe-oxford","name":"Oxford Dress Shoes","category":"shoes","price":13900,"detail":"Closed lacing, polished calf","description":"Closed-lace oxfords in polished dark calf. The shoe every suit in this collection assumes you own.","fabric":"Polished calf, leather sole","sizes":["40","41","42","43","44","45","46"],"colors":["Dark Brown","Noir"],"img":"shoes06","tag":"Essential"},{"id":"acc-belt-cognac","name":"Cognac Leather Belt","category":"accessories","price":3400,"detail":"Full-grain, brushed buckle","description":"Full-grain cognac leather with a brushed steel buckle. Cut to match the penny loafers exactly.","fabric":"Full-grain leather","sizes":["85","90","95","100","105"],"colors":["Cognac","Dark Brown","Noir"],"img":"acc00"},{"id":"acc-belt-tan","name":"Dark Brown Belt","category":"accessories","price":3200,"detail":"Hand-stitched edges","description":"Dark brown leather, edges stitched by hand. The belt for stone trousers and sand loafers.","fabric":"Vegetable-tanned leather","sizes":["85","90","95","100","105"],"colors":["Dark Brown","Cognac"],"img":"acc02"},{"id":"acc-belt-noir","name":"Noir Dress Belt","category":"accessories","price":3600,"detail":"Slim profile, gunmetal buckle","description":"Slim black dress belt with a gunmetal buckle. Disappears into the noir suit, as it should.","fabric":"Calf leather","sizes":["85","90","95","100","105"],"colors":["Noir","Dark Brown"],"img":"acc03"},{"id":"acc-tie-white","name":"Navy Printed Silk Tie","category":"accessories","price":2900,"detail":"Hand-rolled edges","description":"Navy silk with a small print and hand-rolled edges. It steadies a grey suit without asking for attention.","fabric":"100% silk twill","sizes":["One Size"],"colors":["Navy","Indigo"],"img":"acc05"},{"id":"acc-tie-ivory","name":"Black Silk Tie","category":"accessories","price":2700,"compareAt":3200,"detail":"Satin finish, slim blade","description":"Black silk, slim through the blade. For evenings that ask for nothing else.","fabric":"Silk satin","sizes":["One Size"],"colors":["Noir","Charcoal"],"img":"acc08"},{"id":"acc-sunglasses","name":"Noir Acetate Sunglasses","category":"accessories","price":6500,"detail":"Hand-polished acetate","description":"Hand-polished black acetate, dark lenses, no visible logo. The LOOK 03 finishing touch.","fabric":"Italian acetate","sizes":["One Size"],"colors":["Noir","Tortoise"],"img":"accSunglasses","tag":"New In"},{"id":"acc-wallet","name":"Bifold Leather Wallet","category":"accessories","price":4200,"detail":"Six cards, folded notes","description":"Slim bifold in cognac calf leather, embossed inside where only you will see it.","fabric":"Calf leather","sizes":["One Size"],"colors":["Cognac","Dark Brown","Noir"],"img":"accWallet"},{"id":"acc-scarf","name":"Grey Cashmere Scarf","category":"accessories","price":4800,"detail":"Fringed ends, woven in Italy","description":"Grey cashmere with fringed ends, woven loose enough to drape and warm enough for January in Cairo.","fabric":"100% cashmere","sizes":["One Size"],"colors":["Grey","Navy","Camel"],"img":"accScarf"}],"LOOKS":[{"n":1,"title":"The Camel Line","note":"Camel wool over ivory knit. Proportion, warmth, and a fluid silhouette for the city in transition.","img":"look01","pieces":["coat-camel","knit-ivory","trouser-pleated-grey","shoe-penny-cognac"]},{"n":2,"title":"Noir, Entirely","note":"Black coat, black knit, black trousers. One line from shoulder to shoe.","img":"look02","pieces":["coat-noir","knit-noir","trouser-noir","shoe-oxford"]},{"n":3,"title":"Stone & Grey","note":"Pale stone over grey melange — the quietest look in the collection, and the hardest to forget.","img":"look03","pieces":["coat-stone","knit-grey","trouser-grey","shoe-loafer-dark"]},{"n":4,"title":"Midnight Boardroom","note":"The signature navy suit with white poplin and a silk tie. Authority, tailored.","img":"look04","pieces":["suit-navy","shirt-poplin","acc-tie-white","shoe-oxford"]},{"n":5,"title":"Evening Noir","note":"The evening suit, ivory satin at the throat, nothing else competing for attention.","img":"look05","pieces":["suit-noir","shirt-twill","acc-tie-ivory","shoe-oxford"]},{"n":6,"title":"Sahara Weekend","note":"The wrap coat over cocoa knit and driving loafers. Desert light, city hours.","img":"look06","pieces":["coat-sahara","knit-cocoa","trouser-taupe","shoe-driving"]}],"CATEGORIES":[{"id":"all","label":"All Pieces"},{"id":"coats","label":"Overcoats"},{"id":"suits","label":"Suits"},{"id":"shirts","label":"Shirts & Knits"},{"id":"trousers","label":"Trousers"},{"id":"shoes","label":"Shoes"},{"id":"accessories","label":"Accessories"}]};
+var CATALOG = {"PRODUCTS":[{"id":"coat-camel","name":"Camel Overcoat","category":"coats","price":24500,"detail":"Double-breasted, long fit","sizes":["48","50","52","54","56"],"colors":["Camel","Sand","Charcoal"],"img":"coats11","tag":"Icon"},{"id":"coat-noir","name":"Noir Long Overcoat","category":"coats","price":26900,"detail":"Belted, long line","sizes":["48","50","52","54","56"],"colors":["Noir","Charcoal"],"img":"coats07","tag":"New In"},{"id":"coat-stone","name":"Tan Single-Breasted Coat","category":"coats","price":21900,"detail":"Soft shoulder, two-button","sizes":["48","50","52","54","56"],"colors":["Tan","Camel"],"img":"coats06"},{"id":"coat-charcoal","name":"Grey Overcoat","category":"coats","price":23400,"detail":"Long line, notch lapel","sizes":["48","50","52","54","56"],"colors":["Grey","Charcoal"],"img":"coats02"},{"id":"coat-pinstripe","name":"Check Overcoat","category":"coats","price":25800,"detail":"Chalk check, long line","sizes":["48","50","52","54","56"],"colors":["Charcoal Check","Navy Check"],"img":"coats00"},{"id":"coat-taupe","name":"Brown Double-Breasted Coat","category":"coats","price":18700,"detail":"Notch lapel, long fit","sizes":["48","50","52","54","56"],"colors":["Brown","Taupe"],"img":"coats10"},{"id":"coat-sahara","name":"Sahara Camel Coat","category":"coats","price":27600,"detail":"Wide lapel, long fit","sizes":["48","50","52","54","56"],"colors":["Camel","Sand"],"img":"coats09","tag":"Limited"},{"id":"suit-navy","name":"Midnight Navy Suit","category":"suits","price":28900,"detail":"Two-button, notch lapel","sizes":["48","50","52","54","56"],"colors":["Midnight Navy","Charcoal","Noir"],"img":"suits00","tag":"Icon"},{"id":"suit-royal","name":"Deep Navy Suit","category":"suits","price":26400,"detail":"Single-button, peak lapel","sizes":["48","50","52","54","56"],"colors":["Navy","Midnight"],"img":"suits04"},{"id":"suit-azure","name":"Azure Three-Piece","category":"suits","price":24700,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Azure","Blue"],"img":"suits05"},{"id":"suit-midnight","name":"Grey Check Three-Piece","category":"suits","price":32800,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Grey Check","Charcoal"],"img":"suits07","tag":"New In"},{"id":"suit-noir","name":"Noir Evening Suit","category":"suits","price":31500,"detail":"Slim lapel, evening cut","sizes":["48","50","52","54","56"],"colors":["Noir"],"img":"suits09"},{"id":"suit-charcoal","name":"Grey Three-Piece Suit","category":"suits","price":27900,"detail":"Jacket, waistcoat, trouser","sizes":["48","50","52","54","56"],"colors":["Grey","Charcoal"],"img":"suits10"},{"id":"suit-grey","name":"Dove Grey Suit","category":"suits","price":25600,"detail":"Soft shoulder, patch pocket","sizes":["48","50","52","54","56"],"colors":["Dove Grey","Stone"],"img":"suits11"},{"id":"shirt-poplin","name":"White Shirt","category":"shirts","price":5900,"detail":"Spread collar, button front","sizes":["S","M","L","XL","XXL"],"colors":["White","Sky","Ivory"],"img":"shirts00","tag":"Essential"},{"id":"shirt-twill","name":"White Dress Shirt","category":"shirts","price":6400,"detail":"Cutaway collar, slim fit","sizes":["S","M","L","XL","XXL"],"colors":["White","Ivory"],"img":"shirts01"},{"id":"knit-ivory","name":"Ivory Knit Polo","category":"shirts","price":7800,"detail":"Polo collar, ribbed cuff","sizes":["S","M","L","XL","XXL"],"colors":["Ivory","Camel","Charcoal"],"img":"shirts05","tag":"Icon"},{"id":"knit-noir","name":"Noir Turtleneck","category":"shirts","price":7200,"detail":"Roll neck, fine gauge","sizes":["S","M","L","XL","XXL"],"colors":["Noir","Charcoal"],"img":"shirts03"},{"id":"knit-charcoal","name":"Sage Roll-Neck","category":"shirts","price":6900,"detail":"Relaxed fit, roll neck","sizes":["S","M","L","XL","XXL"],"colors":["Sage","Olive","Grey"],"img":"shirts04"},{"id":"knit-grey","name":"Grey Knit","category":"shirts","price":6600,"detail":"Crew neck, ribbed cuff","sizes":["S","M","L","XL","XXL"],"colors":["Grey Melange","Stone"],"img":"shirts07"},{"id":"knit-cocoa","name":"Camel Cable Knit","category":"shirts","price":7100,"detail":"Cable knit, crew neck","sizes":["S","M","L","XL","XXL"],"colors":["Camel","Tan"],"img":"shirts08"},{"id":"trouser-navy","name":"Blue Trousers","category":"trousers","price":8400,"detail":"Flat front, tapered leg","sizes":["30","32","34","36","38"],"colors":["Blue","Navy"],"img":"trousers00"},{"id":"trouser-charcoal","name":"Charcoal Tailored Trousers","category":"trousers","price":7900,"detail":"Creased front, slim leg","sizes":["30","32","34","36","38"],"colors":["Charcoal","Grey"],"img":"trousers01"},{"id":"trouser-grey","name":"Sand Trousers","category":"trousers","price":8200,"detail":"Flat front, straight leg","sizes":["30","32","34","36","38"],"colors":["Sand","Stone","Grey"],"img":"trousers02","tag":"Essential"},{"id":"trouser-noir","name":"Noir Evening Trousers","category":"trousers","price":8800,"detail":"Slim, clean front","sizes":["30","32","34","36","38"],"colors":["Noir"],"img":"trousers03"},{"id":"trouser-taupe","name":"Taupe Pleated Trousers","category":"trousers","price":9200,"detail":"Double pleat, high rise","sizes":["30","32","34","36","38"],"colors":["Brown","Taupe"],"img":"trousers07","tag":"New In"},{"id":"trouser-pleated-grey","name":"Pleated Grey Trousers","category":"trousers","price":9200,"detail":"High-rise, straight leg","sizes":["30","32","34","36","38"],"colors":["Taupe","Stone","Grey"],"img":"trousers09","tag":"Icon"},{"id":"trouser-stone","name":"Stone Wide Trousers","category":"trousers","price":8600,"detail":"Wide leg, cropped hem","sizes":["30","32","34","36","38"],"colors":["Stone","Grey"],"img":"trousers10"},{"id":"shoe-penny-cognac","name":"Cognac Penny Loafers","category":"shoes","price":11600,"detail":"Penny strap, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Cognac","Dark Brown","Noir"],"img":"shoes00","tag":"Icon"},{"id":"shoe-loafer-dark","name":"Black Loafers","category":"shoes","price":10900,"detail":"Penny strap, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Noir","Black"],"img":"shoes01"},{"id":"shoe-loafer-tan","name":"Tan Apron Loafers","category":"shoes","price":11200,"detail":"Apron toe, stacked heel","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Cognac"],"img":"shoes02"},{"id":"shoe-penny-light","name":"Sand Penny Loafers","category":"shoes","price":10400,"detail":"Pale sand, low profile","sizes":["40","41","42","43","44","45","46"],"colors":["Brown","Chocolate"],"img":"shoes03"},{"id":"shoe-loafer-walnut","name":"Walnut Brogues","category":"shoes","price":11800,"detail":"Brogue detail, walnut tone","sizes":["40","41","42","43","44","45","46"],"colors":["Walnut","Dark Brown"],"img":"shoes04"},{"id":"shoe-driving","name":"Lug-Sole Loafers","category":"shoes","price":9600,"detail":"Lug sole, contrast stitch","sizes":["40","41","42","43","44","45","46"],"colors":["Tan","Dark Brown","Navy"],"img":"shoes05"},{"id":"shoe-oxford","name":"Oxford Dress Shoes","category":"shoes","price":13900,"detail":"Closed lacing, polished finish","sizes":["40","41","42","43","44","45","46"],"colors":["Dark Brown","Noir"],"img":"shoes06","tag":"Essential"},{"id":"acc-belt-cognac","name":"Cognac Belt","category":"accessories","price":3400,"detail":"Brushed buckle, flat strap","sizes":["85","90","95","100","105"],"colors":["Cognac","Dark Brown","Noir"],"img":"acc00"},{"id":"acc-belt-tan","name":"Dark Brown Belt","category":"accessories","price":3200,"detail":"Stitched edges","sizes":["85","90","95","100","105"],"colors":["Dark Brown","Cognac"],"img":"acc02"},{"id":"acc-belt-noir","name":"Noir Dress Belt","category":"accessories","price":3600,"detail":"Slim profile, gunmetal buckle","sizes":["85","90","95","100","105"],"colors":["Noir","Dark Brown"],"img":"acc03"},{"id":"acc-tie-white","name":"Navy Printed Tie","category":"accessories","price":2900,"detail":"Hand-rolled edges","sizes":["One Size"],"colors":["Navy","Indigo"],"img":"acc05"},{"id":"acc-tie-ivory","name":"Black Tie","category":"accessories","price":2700,"detail":"Satin finish, slim blade","sizes":["One Size"],"colors":["Noir","Charcoal"],"img":"acc08"},{"id":"acc-sunglasses","name":"Noir Sunglasses","category":"accessories","price":6500,"detail":"Dark lenses, no logo","sizes":["One Size"],"colors":["Noir","Tortoise"],"img":"accSunglasses","tag":"New In"},{"id":"acc-wallet","name":"Bifold Wallet","category":"accessories","price":4200,"detail":"Six cards, folded notes","sizes":["One Size"],"colors":["Cognac","Dark Brown","Noir"],"img":"accWallet"},{"id":"acc-scarf","name":"Grey Scarf","category":"accessories","price":4800,"detail":"Fringed ends, soft drape","sizes":["One Size"],"colors":["Grey","Navy","Camel"],"img":"accScarf"}],"LOOKS":[{"n":1,"title":"The Camel Line","note":"The camel overcoat worn long over navy trousers.","img":"coats11","pieces":["coat-camel","trouser-navy"]},{"n":2,"title":"Noir, Entirely","note":"The black belted overcoat over a white shirt and a black tie.","img":"coats07","pieces":["coat-noir","shirt-poplin","acc-tie-ivory"]},{"n":3,"title":"Tan & Charcoal","note":"A tan overcoat over a white shirt, worn with charcoal trousers.","img":"coats06","pieces":["coat-stone","shirt-poplin","trouser-charcoal"]},{"n":4,"title":"Midnight Boardroom","note":"The navy suit, a white shirt and a navy tie.","img":"suits00","pieces":["suit-navy","shirt-poplin","acc-tie-white"]},{"n":5,"title":"Evening Noir","note":"The black suit over a white shirt, collar open.","img":"suits09","pieces":["suit-noir","shirt-twill"]},{"n":6,"title":"Sahara Weekend","note":"The camel coat over black, finished with a tan shoe.","img":"coats09","pieces":["coat-sahara","knit-noir","trouser-noir","shoe-loafer-tan"]}],"CATEGORIES":[{"id":"all","label":"All Pieces"},{"id":"coats","label":"Overcoats"},{"id":"suits","label":"Suits"},{"id":"shirts","label":"Shirts & Knits"},{"id":"trousers","label":"Trousers"},{"id":"shoes","label":"Shoes"},{"id":"accessories","label":"Accessories"}]};
 var PRODUCTS = CATALOG.PRODUCTS, LOOKS = CATALOG.LOOKS, CATEGORIES = CATALOG.CATEGORIES;
-var SHIPPING = 150, FREE_OVER = 15000;
+var SHIPPING = 0;
 var GOVERNORATES = ["Cairo","Giza","Alexandria","Qalyubia","Dakahlia","Gharbia","Monufia","Sharqia","Beheira","Kafr El Sheikh","Damietta","Port Said","Ismailia","Suez","Faiyum","Beni Suef","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","North Sinai","South Sinai","Matrouh","New Valley"];
 
 function egp(n){ return "EGP " + n.toLocaleString("en-US"); }
@@ -471,7 +521,7 @@ var toastTimer = null;
 
 function cartCount(){ return state.cart.reduce(function(s,l){return s+l.qty;},0); }
 function subtotal(){ return state.cart.reduce(function(s,l){ var p=byId(l.productId); return s+(p?p.price:0)*l.qty; },0); }
-function shipping(){ var s=subtotal(); return (s===0||s>=FREE_OVER)?0:SHIPPING; }
+function shipping(){ return 0; }
 
 function toast(msg){
   var root=document.getElementById("toast-root");
@@ -509,31 +559,33 @@ function routeFromHash(){
   if(v==="p"&&parts[1]){
     var p=byId(decodeURIComponent(parts[1]));
     if(p){ state.productId=p.id; state.pSize=defaultSize(p); state.pColor=p.colors[0]||""; state.pQty=1; state.view="product"; return; }
-    state.view="shop"; state.shopCat="all"; return;
+    state.view="notfound"; return;
   }
   if(v==="c"){ state.shopCat=parts[1]||"all"; state.view="shop"; return; }
   if(v==="l"){ state.view="looks"; state.focusLook=Number(parts[1])||null; return; }
   if(v==="shop"){ state.view="shop"; state.shopCat="all"; state.focusLook=null; return; }
   if(v==="looks"||v==="wishlist"||v==="checkout"||v==="track"){ state.view=v; state.focusLook=null; return; }
   if(v==="confirmed"&&state.lastOrder){ state.view="confirmed"; return; }
-  state.view="home";
+  if(v==="home"){ state.view="home"; return; }
+  state.view="notfound";
 }
 window.addEventListener("hashchange",function(){
   if(routeLock){ routeLock=false; return; }
   routeFromHash(); render();
   window.scrollTo({top:0,behavior:"instant"});
-  if(state.focusLook){
-    var el=document.getElementById("look-"+state.focusLook);
-    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
-    state.focusLook=null;
-  }
 });
+function goLook(n){
+  state.view="looks"; state.focusLook=n; state.drawer=false;
+  var h="#/l/"+n;
+  if(location.hash!==h){ routeLock=true; navDepth++; location.hash=h; }
+  render(); window.scrollTo({top:0,behavior:"instant"});
+}
 function openProduct(id){
   var p=byId(id); if(!p) return;
   state.productId=id; state.pSize=defaultSize(p); state.pColor=p.colors[0]||""; state.pQty=1;
   go("product");
 }
-function openShop(cat){ state.shopCat=cat; go("shop"); }
+function openShop(cat){ state.shopCat=cat; state.search=""; go("shop"); }
 
 function addToBag(productId,size,color,qty,openDrawer){
   var p=byId(productId); if(!p) return;
@@ -560,11 +612,11 @@ function productCard(p){
     +'<div class="ph img-zoom">'
     +'<button data-open="'+p.id+'" aria-label="View '+esc(p.name)+'"><img src="'+img(p)+'" alt="'+esc(p.name)+'" loading="lazy" /></button>'
     +(p.tag?'<span class="tag">'+esc(p.tag)+"</span>":"")
-    +(p.compareAt?'<span class="tag-save">Save '+egp(p.compareAt-p.price)+"</span>":"")
+
     +'<button class="wish-btn" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="'+(wished?"Remove ":"Add ")+esc(p.name)+(wished?" from wishlist":" to wishlist")+'">'+I.heart(wished)+"</button>"
     +"</div>"
     +'<button class="name-btn" data-open="'+p.id+'"><span class="nm serif">'+esc(p.name)+'</span><span class="dt">'+esc(p.detail)+"</span></button>"
-    +'<div class="price"><span class="cur">'+egp(p.price)+"</span>"+(p.compareAt?'<span class="was">'+egp(p.compareAt)+"</span>":"")+"</div>"
+    +'<div class="price"><span class="cur">'+egp(p.price)+"</span></div>"
     +'<button class="add" data-add="'+p.id+'">Add to Bag</button>'
     +"</article>";
 }
@@ -578,9 +630,8 @@ function qtyStepper(qty,attrs,label){
 }
 function totalsRows(sub,ship,totalLabel){
   return '<div class="totals">'
-    +'<div class="trow"><span class="l">Subtotal</span><span>'+egp(sub)+"</span></div>"
-    +'<div class="trow"><span class="l">Shipping</span><span>'+(ship===0?"Complimentary":egp(ship))+"</span></div>"
-    +'<div class="trow bold"><span class="l">'+esc(totalLabel||"Total")+'</span><span class="v">'+egp(sub+ship)+"</span></div></div>";
+    +'<div class="trow bold"><span class="l">'+esc(totalLabel||"Total")+'</span><span class="v">'+egp(sub)+"</span></div>"
+    +'<p class="fine-print" style="margin-top:.5rem">Preview only — nothing is charged.</p></div>';
 }
 
 /* ————— HOME ————— */
@@ -595,19 +646,19 @@ function viewHome(){
     {cat:"shirts",label:"Shirts & Knits",img:"shirts05"},
     {cat:"trousers",label:"Trousers",img:"trousers09"},
     {cat:"shoes",label:"Shoes",img:"shoes00"},
-    {cat:"accessories",label:"Accessories",img:"accSunglasses"}
+    {cat:"accessories",label:"Accessories",img:"tile-acc"}
   ];
   var h='<section class="wrap hero rise"><div class="hero-grid">'
-    +'<button class="img-zoom" data-open="coat-camel" aria-label="Shop the Camel Wool Overcoat"><img src="'+imgKey("coats11")+'" alt="Model in the SAKR camel wool overcoat" /></button>'
+    +'<button class="img-zoom" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("coats11")+'" alt="Model in the SAKR camel overcoat" /></button>'
     +'<button class="img-zoom" data-open="coat-noir" aria-label="Shop the Noir Long Overcoat"><img src="'+imgKey("coats07")+'" alt="Model in the SAKR noir long overcoat" /></button>'
     +'<button class="img-zoom" data-open="coat-stone" aria-label="Shop the Stone Single-Breasted Coat"><img src="'+imgKey("coats06")+'" alt="Model in the SAKR stone overcoat" /></button>'
     +'</div><div class="hero-copy"><p class="season">Autumn Winter 2026</p><div class="rule"></div>'
-    +'<h1 class="serif">Tailored in Cairo.<br /><em>Worn everywhere.</em></h1>'
+    +'<h1 class="serif">Cut long.<br /><em>Worn quietly.</em></h1>'
     +'<p style="margin:2rem 0 0"><button class="btn-dark" data-shop="all">Shop the Collection</button></p>'
-    +'<p class="meta">'+PRODUCTS.length+' pieces · Prices in EGP · Cash on delivery</p>'
+    +'<p class="meta">'+PRODUCTS.length+' sample pieces · Prices in EGP · Nothing for sale</p>'
     +'<p class="sample-note" style="max-width:36rem;margin-left:auto;margin-right:auto">A design sample: the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
     +"</div></section>"
-    +'<div class="strip">Complimentary shipping in Egypt over '+egp(FREE_OVER)+' &nbsp;·&nbsp; Easy returns within 14 days &nbsp;·&nbsp; Crafted in limited quantities</div>';
+    +'<div class="strip">A design sample &nbsp;·&nbsp; Nothing is sold here &nbsp;·&nbsp; No order is placed and nothing is charged</div>';
 
   h+='<section class="wrap block">'+sectionHead("The Collection","Six rooms, one house")
     +'<div class="tiles">'+tiles.map(function(t){
@@ -631,16 +682,16 @@ function viewHome(){
     +'<ul class="piece-list">'+pieces.map(function(p,i){
         return '<li><button class="piece-row" data-open="'+p.id+'"><span><span class="idx">0'+(i+1)+"</span>"+esc(p.name)+'</span><span class="pr">'+egp(p.price)+"</span></button></li>";
       }).join("")+"</ul>"
-    +'<div class="look-actions"><button class="btn-dark" data-nav="looks" style="padding:1rem 2rem;font-size:11px">Explore All '+LOOKS.length+' Looks</button>'
-    +'<button class="btn-line" data-add-look="0">Add Look 01 — '+egp(lookTotal)+"</button></div>"
+    +'<div class="look-actions"><button class="link-quiet" data-nav="looks">All '+LOOKS.length+' looks</button>'
+    +'<button class="link-quiet" data-add-look="0">Add look 01 — '+egp(lookTotal)+"</button></div>"
     +"</div></div></section>";
 
   h+='<section class="wrap block house-grid"><div>'
     +'<p class="kicker">The House</p>'
     +'<h2 class="serif">A falcon does not<br />announce itself.</h2>'
-    +'<p class="body">SAKR — صقر, the falcon — is cut in Cairo for men who prefer presence to noise. Long coats, quiet suits, Egyptian cotton and wool that holds its line. No logos on the outside. The cut is the signature.</p>'
+    +'<p class="body">SAKR — صقر, the falcon — is the name this sample wears. Long coats, quiet suits, nothing shouting. The idea is presence without noise: no logos on the outside, the line doing the talking.</p>'
     +'<div class="stats">'
-    +'<div><p class="v serif">'+PRODUCTS.length+'</p><p class="l">Pieces</p></div>'
+    +'<div><p class="v serif">'+PRODUCTS.length+'</p><p class="l">Sample pieces</p></div>'
     +'<div><p class="v serif">'+LOOKS.length+'</p><p class="l">Looks</p></div>'
     +'<div><p class="v serif">14</p><p class="l">Days to return</p></div>'
     +'</div></div>'
@@ -681,7 +732,7 @@ function viewShop(){
         return '<option value="'+o[0]+'"'+(state.sort===o[0]?" selected":"")+">"+o[1]+"</option>";
       }).join("")
     +"</select></div></div>"
-    +'<p class="result-count" role="status">'+items.length+" "+(items.length===1?"piece":"pieces")
+    +'<p class="result-count" role="status">'+items.length+" "+(items.length===1?"piece":"pieces")+" shown"
     +(state.shopCat!=="all"?" in "+esc(catLabel):"")
     +(state.search?" matching “"+esc(state.search)+"”":"")+"</p>";
   if(items.length===0){
@@ -695,31 +746,34 @@ function viewShop(){
 
 /* ————— LOOKS ————— */
 function viewLooks(){
-  var h='<section class="wrap page-head" style="padding-bottom:5rem">'
-    +'<p class="kicker">Homme · Autumn Winter 2026</p><h1 class="serif">The Looks</h1>'
-    +'<p class="intro">Six complete outfits, numbered as they walked. Take one piece, or take the whole look in a single move.</p>'
-    +'<div class="looks-stack">';
-  LOOKS.forEach(function(look,idx){
-    var pieces=look.pieces.map(byId).filter(Boolean);
-    var total=pieces.reduce(function(s,p){return s+p.price;},0);
-    h+='<article id="look-'+look.n+'" class="look-article'+(idx%2===1?" flip":"")+'">'
-      +'<div class="ph img-zoom"><img src="'+imgKey(look.img)+'" alt="LOOK 0'+look.n+" — "+esc(look.title)+'" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top" /></div>'
-      +'<div class="look-copy"><p class="wide2" style="font-size:10px;color:var(--dim);margin:0">0'+look.n+" / 0"+LOOKS.length+" — "+pieces.length+' pieces</p>'
-      +'<h2 class="look-num serif">LOOK<br />0'+look.n+"</h2>"
-      +'<p class="look-title serif">'+esc(look.title)+"</p>"
-      +'<p class="look-note">'+esc(look.note)+"</p>"
-      +'<ul class="piece-list">'+pieces.map(function(p,i){
-          return '<li class="piece-item"><img src="'+img(p)+'" alt="" loading="lazy" />'
-            +'<button class="info" data-open="'+p.id+'"><span class="idx">0'+(i+1)+'</span><span class="nm serif">'+esc(p.name)+'</span><span class="dt">'+esc(p.detail)+"</span></button>"
-            +'<span class="pr">'+egp(p.price)+"</span>"
-            +'<button class="add-one" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to bag">Add</button></li>';
-        }).join("")+"</ul>"
-      +'<div class="total-row"><span>Total Look</span><span class="amt">'+egp(total)+"</span></div>"
-      +'<button class="full-dark" data-add-look="'+idx+'">Add Look 0'+look.n+" to Bag</button>"
-      +'<p class="house-note">Pieces are added in the house size — open a piece to choose a different size or colour.</p>'
-      +"</div></article>";
-  });
-  return h+"</div></section>";
+  var i=state.focusLook?Math.max(1,Math.min(LOOKS.length,state.focusLook)):1;
+  var look=LOOKS[i-1]||LOOKS[0];
+  var pieces=look.pieces.map(byId).filter(Boolean);
+  var total=pieces.reduce(function(s,p){return s+p.price;},0);
+  var prev=LOOKS[(i-2+LOOKS.length)%LOOKS.length], next=LOOKS[i%LOOKS.length];
+  var h='<section class="wrap lks">'
+    +'<p class="lks-season">Homme · Autumn Winter 2026</p>'
+    +'<div class="lks-body"><div class="lks-left">'
+    +'<div class="lks-rail">'+LOOKS.map(function(l){
+        return '<button data-golook="'+l.n+'" aria-current="'+(l.n===look.n)+'" aria-label="Look 0'+l.n+' — '+esc(l.title)+'">'
+          +'<img src="'+imgKey(l.img)+'" alt="" loading="lazy" /><span class="lks-rl">0'+l.n+'</span></button>';
+      }).join("")+'</div>'
+    +'<div class="lks-caption"><p class="lks-look">Look 0'+look.n+' / 0'+LOOKS.length+'</p>'
+    +'<h1 class="lks-title serif">'+esc(look.title)+'</h1>'
+    +'<p class="lks-note">'+esc(look.note)+'</p>'
+    +'<button class="lks-add" data-add-look="'+(look.n-1)+'">Add the look — '+egp(total)+'</button></div>'
+    +'<div class="lks-pager"><button data-golook="'+prev.n+'" aria-label="Previous look">← 0'+prev.n+'</button>'
+    +'<span>0'+i+' / 0'+LOOKS.length+'</span>'
+    +'<button data-golook="'+next.n+'" aria-label="Next look">0'+next.n+' →</button></div>'
+    +'</div>'
+    +'<figure class="lks-stage"><img src="'+imgKey(look.img)+'" alt="LOOK 0'+look.n+' — '+esc(look.title)+'" /></figure>'
+    +'<ul class="lks-pieces">'+pieces.map(function(p){
+        return '<li><button data-open="'+p.id+'" aria-label="'+esc(p.name)+' — '+egp(p.price)+'">'
+          +'<img src="'+img(p)+'" alt="" loading="lazy" /></button>'
+          +'<span class="lb">'+esc(p.name)+'</span><span class="pp">'+egp(p.price)+'</span></li>';
+      }).join("")+'</ul>'
+    +'</div></section>';
+  return h;
 }
 
 /* ————— PRODUCT ————— */
@@ -740,15 +794,14 @@ function viewProduct(){
     +'<h1 class="serif">'+esc(p.name)+"</h1>"
     +'<p class="dt">'+esc(p.detail)+"</p>"
     +'<div class="product-price"><span class="cur">'+egp(p.price)+"</span>"
-    +(p.compareAt?'<span class="was">'+egp(p.compareAt)+'</span><span class="save-badge">Save '+egp(p.compareAt-p.price)+"</span>":"")
+
     +"</div>"
     +'<div class="opt-group"><p class="opt-label">Colour — <span class="val">'+esc(state.pColor)+'</span></p>'
     +'<div class="opt-row" role="group" aria-label="Choose colour">'
     +p.colors.map(function(c){
         return '<button class="opt" data-color="'+esc(c)+'" aria-pressed="'+(state.pColor===c)+'">'+esc(c)+"</button>";
       }).join("")+"</div></div>"
-    +'<div class="opt-group size-group"><div class="opt-head"><p class="opt-label">Size — <span class="val">'+esc(state.pSize)+'</span></p>'
-    +'<span class="hint">True to size · Free size exchange</span></div>'
+    +'<div class="opt-group size-group"><div class="opt-head"><p class="opt-label">Size — <span class="val">'+esc(state.pSize)+'</span></p></div>'
     +'<div class="opt-row" role="group" aria-label="Choose size">'
     +p.sizes.map(function(s){
         return '<button class="opt size" data-size="'+esc(s)+'" aria-pressed="'+(state.pSize===s)+'">'+esc(s)+"</button>";
@@ -756,13 +809,10 @@ function viewProduct(){
     +'<div class="buy-row">'+qtyStepper(state.pQty,'data-pqty="1"',p.name)
     +'<button class="add-bag" data-add-current>Add to Bag — '+egp(p.price*state.pQty)+"</button>"
     +'<button class="wish-sq" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="'+(wished?"Remove from wishlist":"Add to wishlist")+'">'+I.heart(wished)+"</button></div>"
-    +'<button class="buy-now" data-buy-now>Buy Now — Cash on Delivery</button>'
-    +'<p class="sample-note">Design sample — the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
-    +'<p class="product-desc">'+esc(p.description)+"</p>"
+    +'<button class="buy-now" data-buy-now>See the checkout preview</button>'
+    +'<p class="sample-note">Design sample — the bag and any preview order stay in this browser. Nothing is sent, delivered or charged.</p>'
     +'<div class="accordions">'
-    +"<details><summary>Fabric &amp; Care</summary><p>"+esc(p.fabric)+". Dry clean recommended. Store on a wide hanger, away from direct light.</p></details>"
-    +"<details><summary>Shipping in Egypt</summary><p>Delivered in 2–5 working days. Shipping "+egp(SHIPPING)+", complimentary over "+egp(FREE_OVER)+". Cash on delivery available.</p></details>"
-    +"<details><summary>Returns &amp; Exchange</summary><p>14 days to return or exchange size, unworn with tags. We arrange the courier.</p></details>"
+    +"<details><summary>About this sample</summary><p>A design sample built to show the layout. The photograph is a stock image, not a SAKR product, and the piece is not for sale. Nothing here is ordered, delivered or charged.</p></details>"
     +"</div></div></div>";
   if(related.length){
     h+='<div class="related">'+sectionHead("Complete the Room","You may also consider")
@@ -795,11 +845,11 @@ function viewCheckout(){
   }
   var sub=subtotal(), ship=shipping(), total=sub+ship;
   var h='<section class="wrap page-head" style="padding-bottom:3.5rem">'
-    +'<p class="kicker">Checkout · Guest checkout</p><h1 class="serif">Complete your order</h1>'
-    +'<div class="public-note" style="margin-top:1.5rem"><strong>Public copy — please read</strong>'
-    +'This page is the public copy of SAKR. Placing an order here saves it only on this device so you can try the full flow and track it here — it is <b>not sent to the store</b>, and no real delivery or payment is arranged.</div>'
+    +'<p class="kicker">Design sample</p><h1 class="serif">Checkout preview</h1>'
+    +'<div class="public-note" style="margin-top:1.5rem"><strong>Preview only</strong>'
+    +'Nothing is submitted from this page. No order is placed, nothing is delivered and nothing is charged. The details you type stay in this browser, so you can try the flow and the tracking page.</div>'
     +'<form id="checkout-form" class="checkout-grid" novalidate><div>'
-    +'<h2 class="sub-head">Delivery Details</h2>'
+    +'<h2 class="sub-head">Preview details</h2>'
     +'<div class="form-grid" style="margin-top:1.25rem">'
     +'<div class="field"><label for="co-name">Full Name</label><input id="co-name" name="name" placeholder="Ahmed Sakr" autocomplete="name" /></div>'
     +'<div class="field"><label for="co-phone">Mobile Number</label><input id="co-phone" name="phone" placeholder="0100 123 4567" autocomplete="tel" inputmode="tel" /></div>'
@@ -808,18 +858,13 @@ function viewCheckout(){
     +GOVERNORATES.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+"</option>";}).join("")
     +"</select></div>"
     +'<div class="field"><label for="co-address">Address</label><input id="co-address" name="address" placeholder="Street, building, apartment, area" autocomplete="street-address" /></div>'
-    +'<div class="field span2"><label for="co-notes">Order Notes (optional)</label><input id="co-notes" name="notes" placeholder="Size changes, delivery time, gift note…" /></div>'
+    +'<div class="field span2"><label for="co-notes">Order Notes (optional)</label><input id="co-notes" name="notes" placeholder="Anything you want to note…" /></div>'
     +"</div>"
     +'<h2 class="sub-head" style="margin-top:2.5rem">Payment</h2>'
-    +'<div class="pay-options" role="radiogroup" aria-label="Payment method">'
-    +'<label class="pay-opt selected" data-pay-label="cod"><input type="radio" name="payment" value="cod" checked />'
-    +'<span><span class="t">Cash on Delivery</span><span class="d">Pay '+egp(total)+' in cash when your order arrives. Inspect your pieces first.</span></span></label>'
-    +'<label class="pay-opt" data-pay-label="test"><input type="radio" name="payment" value="test" />'
-    +'<span><span class="t">Test Payment</span><span class="d">Simulated online payment for trying the store. No card details are asked for and no money moves.</span></span></label>'
-    +"</div>"
+    +'<p class="fine-print" style="margin-top:.75rem">None. This is a preview of a checkout: no card, no cash, no order, nothing charged.</p>'
     +'<div id="checkout-error"></div>'
-    +'<button type="submit" class="place-order" id="place-order-btn">Place Order — '+egp(total)+"</button>"
-    +'<p class="fine-print">Delivery in 2–5 working days · 14-day returns · Keep your order code to track it on this device</p>'
+    +'<button type="submit" class="place-order" id="place-order-btn">Preview Checkout — '+egp(total)+"</button>"
+    +'<p class="fine-print">Nothing is submitted, delivered or charged. The preview is kept in this browser so you can try the tracking page.</p>'
     +"</div>"
     +'<aside class="summary"><h2 class="sub-head">Order Summary</h2><ul>'
     +state.cart.map(function(line){
@@ -841,7 +886,7 @@ function placeOrder(form){
   var order={
     code:code, status:"confirmed", createdAt:new Date().toISOString(),
     name:form.name, email:form.email, phone:form.phone, city:form.city,
-    address:form.address, notes:form.notes, payment:form.payment,
+    address:form.address, notes:form.notes, payment:"preview",
     items:state.cart.map(function(l){
       var p=byId(l.productId);
       return {productId:l.productId,name:p?p.name:l.productId,price:p?p.price:0,size:l.size,color:l.color,qty:l.qty};
@@ -862,7 +907,7 @@ var STAGE_LABEL={confirmed:"Confirmed",preparing:"Preparing",shipped:"Shipped",d
 function orderView(order){
   var idx=Math.max(0,STAGES.indexOf(order.status));
   var date=new Date(order.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  return '<div class="order-card"><div class="order-top"><p class="code serif">Order '+esc(order.code)+'</p>'
+  return '<div class="order-card"><div class="order-top"><p class="code serif">Preview '+esc(order.code)+'</p>'
     +'<p class="date">'+esc(date)+"</p></div>"
     +'<div class="stages" aria-label="Order status: '+(STAGE_LABEL[order.status]||order.status)+'">'
     +STAGES.map(function(s,i){
@@ -874,8 +919,8 @@ function orderView(order){
           +'<div class="info"><p class="nm serif">'+esc(item.name)+'</p><p class="dt">'+esc(item.color)+" · Size "+esc(item.size)+" · ×"+item.qty+"</p></div>"
           +'<span class="pr">'+egp(item.price*item.qty)+"</span></li>";
       }).join("")+"</ul>"
-    +totalsRows(order.subtotal,order.shipping,order.payment==="cod"?"Total — pay on delivery":"Total — test payment")
-    +'<p class="deliver-to">Delivering to '+esc(order.name)+", "+esc(order.address)+", "+esc(order.city)+". We will call "+esc(order.phone)+" before arrival.</p>"
+    +totalsRows(order.subtotal,order.shipping,"Preview total")
+    +'<p class="deliver-to">Preview only — nothing is delivered. The details entered were '+esc(order.name)+", "+esc(order.address)+", "+esc(order.city)+".</p>"
     +"</div>";
 }
 
@@ -884,17 +929,14 @@ function viewConfirmed(){
   if(!order) return viewHome();
   return '<section class="wrap narrow" style="padding-top:3.5rem;padding-bottom:3.5rem">'
     +'<div class="confirmed-head"><span class="check-ring">'+I.check+"</span>"
-    +'<h1 class="serif">Thank you, '+esc(order.name.split(" ")[0])+".</h1>"
-    +"<p>Your order <strong>"+esc(order.code)+"</strong> is confirmed. "
-    +(order.payment==="cod"
-      ? "Please have <strong>"+egp(order.total)+"</strong> ready in cash on delivery."
-      : "This was a test payment — no money was charged.")
-    +" Keep your order code and mobile number to track it.</p></div>"
-    +'<div class="public-note" style="margin-top:1.5rem"><strong>Saved on this device only</strong>'
-    +"This is the public copy of SAKR, so this order was saved in this browser and was not sent to the store. You can still track it here, even after closing and reopening the page.</div>"
+    +'<h1 class="serif">This is a preview, '+esc(order.name.split(" ")[0])+".</h1>"
+    +"<p><strong>No order was placed.</strong> Nothing will be delivered and nothing is charged. "
+    +"The reference <strong>"+esc(order.code)+"</strong> exists only in this browser, so you can try the tracking page.</p></div>"
+    +'<div class="public-note" style="margin-top:1.5rem"><strong>What this page is</strong>'
+    +"A design sample of a checkout, kept on this device. There is no store behind it, no payment, no courier and no delivery.</div>"
     +'<div style="margin-top:2rem">'+orderView(order)+"</div>"
-    +'<div class="center-actions"><button class="btn-dark" data-track-order style="padding:.875rem 2rem;font-size:11px">Track This Order</button>'
-    +'<button class="btn-line" data-shop="all" style="padding:.875rem 2rem">Continue Shopping</button></div>'
+    +'<div class="center-actions"><button class="btn-dark" data-track-order style="padding:.875rem 2rem;font-size:11px">Open the tracking preview</button>'
+    +'<button class="btn-line" data-shop="all" style="padding:.875rem 2rem">Back to the collection</button></div>'
     +"</section>";
 }
 
@@ -902,14 +944,14 @@ function viewTrack(){
   var pre=state.trackPrefill||{code:"",phone:""};
   var h='<section class="wrap narrow page-head" style="padding-bottom:3.5rem">'
     +'<p class="kicker">Order Tracking</p><h1 class="serif">Where is my order?</h1>'
-    +'<p class="intro">Orders placed on this public copy are saved on this device. Enter the order code and the mobile number you used, on the same device, to see it.</p>'
+    +'<p class="intro">A preview checkout made on this device is saved here. Enter the preview reference and the mobile number you used, on the same device, to see it again.</p>'
     +'<form id="track-form" class="track-form">'
     +'<div class="field"><label for="track-code">Order Code</label><input id="track-code" value="'+esc(pre.code)+'" placeholder="SKR-XXXXXX" /></div>'
     +'<div class="field"><label for="track-phone">Mobile Number</label><input id="track-phone" value="'+esc(pre.phone)+'" placeholder="0100 123 4567" inputmode="tel" /></div>'
     +'<button type="submit" class="track-btn">Track</button></form>'
     +'<div id="track-result"></div>';
   if(state.orders.length){
-    h+='<h2 class="sub-head" style="margin-top:3rem">Orders on this device ('+state.orders.length+")</h2>"
+    h+='<h2 class="sub-head" style="margin-top:3rem">Previews on this device ('+state.orders.length+")</h2>"
       +'<div class="my-orders">'+state.orders.map(orderView).join("")+"</div>";
   }
   return h+"</section>";
@@ -926,10 +968,7 @@ function renderDrawer(){
       +"<p>The Autumn Winter 2026 collection is waiting.</p>"
       +'<button class="btn-dark" data-shop="all" style="padding:.875rem 2rem;font-size:11px;margin-top:.5rem">Shop the Collection</button></div>';
   }else{
-    body='<div class="ship-progress">'
-      +(ship===0?'<span class="ok">Complimentary shipping unlocked</span>':egp(FREE_OVER-sub)+" away from complimentary shipping")
-      +'<div class="ship-bar"><div class="fill" style="width:'+Math.min(100,(sub/FREE_OVER)*100)+'%"></div></div></div>'
-      +'<ul class="drawer-items">'+state.cart.map(function(line,i){
+    body='<ul class="drawer-items">'+state.cart.map(function(line,i){
           var p=byId(line.productId); if(!p) return "";
           return '<li><img src="'+img(p)+'" alt="'+esc(p.name)+'" /><div class="info">'
             +'<div class="top"><button class="nm serif" data-open="'+p.id+'">'+esc(p.name)+"</button>"
@@ -941,7 +980,7 @@ function renderDrawer(){
       +'<div class="drawer-foot">'+totalsRows(sub,ship)
       +'<button class="checkout-btn" data-nav="checkout">Proceed to Checkout</button>'
       +'<button class="continue" data-close-drawer>Continue shopping</button>'
-      +'<p class="cod-note">Cash on delivery available across Egypt<br />Your bag is saved on this device only</p></div>';
+      +'<p class="cod-note">Design sample — nothing is charged<br />Your bag is saved on this device only</p></div>';
   }
   root.innerHTML='<div class="drawer-wrap" role="dialog" aria-label="Shopping bag">'
     +'<button class="drawer-scrim fade-in" data-close-drawer aria-label="Close bag"></button>'
@@ -953,7 +992,17 @@ function renderDrawer(){
 /* ————— RENDER + EVENTS ————— */
 function render(){
   var app=document.getElementById("app");
-  var views={home:viewHome,shop:viewShop,looks:viewLooks,product:viewProduct,
+  function viewNotFound(){
+  return '<section class="wrap page-head" style="padding-bottom:5rem">'
+    +'<p class="kicker">Page not found</p><h1 class="serif">That page is not here.</h1>'
+    +'<p class="intro">The link you followed does not match anything in this sample. It may be out of date, or the piece may no longer be listed.</p>'
+    +'<p style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap">'
+    +'<button class="link-quiet" data-shop="all">The Collection</button>'
+    +'<button class="link-quiet" data-nav="looks">The Looks</button>'
+    +'<button class="link-quiet" data-nav="home">Home</button></p></section>';
+}
+
+var views={home:viewHome,shop:viewShop,looks:viewLooks,product:viewProduct,notfound:viewNotFound,
     wishlist:viewWishlist,checkout:viewCheckout,confirmed:viewConfirmed,track:viewTrack};
   var searchEl=document.getElementById("shop-search");
   var keepSearchFocus=searchEl&&document.activeElement===searchEl;
@@ -996,8 +1045,8 @@ function bindView(){
     var error="";
     if(data.name.length<2) error="Please enter your full name.";
     else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) error="Please enter a valid email address.";
-    else if(data.phone.replace(/\D/g,"").length<10) error="Please enter a valid Egyptian mobile number, e.g. 0100 123 4567.";
-    else if(data.address.length<5) error="Please enter your full delivery address.";
+    else if(data.phone.replace(/\D/g,"").length<10) error="Please enter a valid mobile number, e.g. 0100 123 4567.";
+    else if(data.address.length<5) error="Please enter your full address.";
     var box=document.getElementById("checkout-error");
     if(error){ box.innerHTML='<p role="alert" class="error-box">'+esc(error)+"</p>"; return; }
     box.innerHTML="";
@@ -1021,10 +1070,18 @@ function bindView(){
   });
 }
 
+document.addEventListener("keydown",function(e){
+  if(state.view!=="looks"||state.drawer) return;
+  var i=state.focusLook||1;
+  if(e.key==="ArrowRight"&&i<LOOKS.length){ e.preventDefault(); goLook(i+1); }
+  if(e.key==="ArrowLeft"&&i>1){ e.preventDefault(); goLook(i-1); }
+});
+
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");
   if(!t) return;
   if(t.hasAttribute("data-close-drawer")){ state.drawer=false; render(); return; }
+  if(t.hasAttribute("data-golook")){ goLook(Number(t.getAttribute("data-golook"))); return; }
   if(t.hasAttribute("data-open")){ state.drawer=false; openProduct(t.getAttribute("data-open")); return; }
   if(t.hasAttribute("data-shop")){ state.drawer=false; openShop(t.getAttribute("data-shop")); return; }
   if(t.hasAttribute("data-add")){ addToBag(t.getAttribute("data-add")); return; }
@@ -1035,7 +1092,7 @@ document.addEventListener("click",function(e){
     state.drawer=true; render(); return;
   }
   if(t.hasAttribute("data-wish")){ toggleWish(t.getAttribute("data-wish")); return; }
-  if(t.hasAttribute("data-cat")){ state.shopCat=t.getAttribute("data-cat"); go("shop"); return; }
+  if(t.hasAttribute("data-cat")){ state.shopCat=t.getAttribute("data-cat"); state.search=""; go("shop"); return; }
   if(t.hasAttribute("data-clear-search")){ state.search=""; render(); return; }
   if(t.hasAttribute("data-reset-shop")){ state.search=""; state.shopCat="all"; go("shop"); return; }
   if(t.hasAttribute("data-back")){ if(navDepth>0) history.back(); else openShop("all"); return; }
