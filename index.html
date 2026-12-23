@@ -515,8 +515,9 @@ var GOVERNORATES = ["Cairo","Giza","Alexandria","Qalyubia","Dakahlia","Gharbia",
 
 function egp(n){ return "EGP " + n.toLocaleString("en-US"); }
 function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-function img(p){ return p.img + ".jpg"; }
-function imgKey(k){ return k + ".jpg"; }
+function img(p){ return p.img + ".jpg" + rs(p.img,0); }
+function imgKey(k){ return k + ".jpg" + rs(k,1); }
+function rs(b,hero){ return '" srcset="'+b+'-400.webp 400w, '+b+'-800.webp 800w" sizes="'+(hero?"(max-width:700px) 92vw, 560px":"(max-width:700px) 46vw, 320px")+'" data-rs="1'; }
 function defaultSize(p){ return p.sizes[Math.floor(p.sizes.length/2)] || p.sizes[0] || "One Size"; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function load(key, fallback){ try{ var raw=localStorage.getItem(key); return raw?JSON.parse(raw):fallback; }catch(e){ return fallback; } }
