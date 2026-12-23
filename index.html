@@ -433,16 +433,16 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surfa
   bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 [hidden]{display:none!important}
 @media(max-width:520px){.piece-item{flex-wrap:wrap;row-gap:.25rem}.piece-item .add-one{margin-left:auto}.look-article{min-width:0}.look-copy{min-width:0}}
-.link-quiet{display:inline-flex;align-items:center;min-height:24px}.add{min-height:24px}.card .add{min-height:24px}.footer-links a{display:inline-flex;align-items:center;min-height:24px}</style>
+.link-quiet{display:inline-flex;align-items:center;min-height:24px}.add{min-height:24px}.card .add{min-height:24px}.footer-links a{display:inline-flex;align-items:center;min-height:24px}.lks-pager{margin-top:-1.5rem}.lks-pager button{border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:.45rem .8rem;min-height:30px;min-width:44px;text-align:center}.lks-pager button:hover,.lks-pager button:focus-visible{border-color:var(--text);background:rgba(0,0,0,.05)}.lks-rail button[aria-current="true"]{outline:1px solid var(--text);outline-offset:2px}.lks-stage{padding-bottom:3vh}.nav-desktop a{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.nav-desktop a:hover{color:var(--camel)}</style>
 </head>
 <body>
 <header>
   <div class="wrap header-grid">
     <nav class="nav-desktop" aria-label="Main">
-      <button data-nav="shop-all">Collection</button>
-      <button data-nav="looks">Looks</button>
-      <button data-nav="shop-coats">Overcoats</button>
-      <button data-nav="track">Track Order</button>
+      <a href="#/shop" data-nav="shop-all">Collection</a>
+      <a href="#/l/look01" data-nav="looks">Looks</a>
+      <a href="#/c/coats" data-nav="shop-coats">Overcoats</a>
+      <a href="#/track" data-nav="track">Track Order</a>
     </nav>
     <button class="logo" data-nav="home" aria-label="SAKR home">
       <span class="word serif">SAKR</span>
@@ -455,12 +455,12 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surfa
     </div>
   </div>
   <nav class="wrap nav-mobile" aria-label="Main mobile">
-    <button data-nav="shop-all">Collection</button>
-    <button data-nav="looks">Looks</button>
-    <button data-nav="shop-coats">Overcoats</button>
-    <button data-nav="shop-suits">Suits</button>
-    <button data-nav="shop-shoes">Shoes</button>
-    <button data-nav="track">Track Order</button>
+    <a href="#/shop" data-nav="shop-all">Collection</a>
+    <a href="#/l/look01" data-nav="looks">Looks</a>
+    <a href="#/c/coats" data-nav="shop-coats">Overcoats</a>
+    <a href="#/" data-nav="shop-suits">Suits</a>
+    <a href="#/" data-nav="shop-shoes">Shoes</a>
+    <a href="#/track" data-nav="track">Track Order</a>
   </nav>
 </header>
 
@@ -480,9 +480,9 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surfa
     <nav aria-label="The house">
       <p class="footer-h">The House</p>
       <ul class="footer-links">
-        <li><button data-nav="looks">The Looks</button></li>
-        <li><button data-nav="track">Track Your Order</button></li>
-        <li><button data-nav="wishlist">Wishlist</button></li>
+        <li><a href="#/l/look01" data-nav="looks">The Looks</a></li>
+        <li><a href="#/track" data-nav="track">Track Your Order</a></li>
+        <li><a href="#/" data-nav="wishlist">Wishlist</a></li>
       </ul>
     </nav>
     <div>
@@ -982,6 +982,7 @@ function viewTrack(){
 /* ————— DRAWER ————— */
 function renderDrawer(){
   var root=document.getElementById("drawer-root");
+  document.body.style.overflow = state.drawer ? "hidden" : "";
   if(!state.drawer){ root.innerHTML=""; return; }
   var sub=subtotal(), ship=shipping();
   var body;
