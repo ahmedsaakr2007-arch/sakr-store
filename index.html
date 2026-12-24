@@ -500,12 +500,12 @@ header{background:#fff;border-bottom:1px solid var(--text);backdrop-filter:none}
 
 /* looks page: pieces sit under the caption, in the left column, at every width */
 @media(min-width:1024px){.lks-body{grid-template-columns:17rem minmax(0,1fr)}}
-.lks-caption .lks-pieces{display:flex;flex-direction:column;gap:.7rem;margin:1.1rem 0 1.4rem;overflow:visible;align-self:stretch;justify-self:stretch;width:100%;order:0}
-.lks-caption .lks-pieces li{display:flex;align-items:center;gap:.7rem;width:auto;flex:0 0 auto}
+.lks-caption .lks-pieces{display:flex;flex-direction:column;gap:.7rem;margin:1.1rem 0 1.6rem;overflow:visible;align-self:stretch;justify-self:stretch;width:100%;order:0}
+.lks-caption .lks-pieces li{display:flex;flex-direction:row;align-items:center;gap:.7rem;width:100%;flex:0 0 auto}
 .lks-caption .lks-pieces button{padding:0;border:0;background:none;min-height:0;display:block;width:38px;flex:0 0 auto}
 .lks-caption .lks-pieces img{width:38px;height:48px;aspect-ratio:auto;object-fit:cover;object-position:top}
-.lks-caption .lks-pieces .lb{margin-top:0;font-size:11px;line-height:1.35;letter-spacing:.1em}
-.lks-caption .lks-pieces .pp{margin-top:0;margin-left:auto;font-size:11px;white-space:nowrap}
+.lks-caption .lks-pieces .lb{display:inline;margin-top:0;font-size:11px;line-height:1.35;letter-spacing:.1em}
+.lks-caption .lks-pieces .pp{display:inline;margin-top:0;margin-left:auto;font-size:11px;white-space:nowrap}
 </style>
 </head>
 <body>
