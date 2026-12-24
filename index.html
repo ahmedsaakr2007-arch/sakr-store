@@ -483,6 +483,9 @@ header{background:#fff;border-bottom:1px solid var(--text);backdrop-filter:none}
   .hero-copy2{order:2;padding:1.75rem 1rem 2.25rem;text-align:left}
   .hero-copy2 .hero-lede{font-size:14px}
 }
+
+.hero-link{background:none;border:0;border-bottom:1px solid var(--text);padding:0 0 .4rem;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);display:inline-flex;align-items:center;gap:.6rem;min-height:26px;cursor:pointer}
+.hero-link:hover{color:var(--camel);border-bottom-color:var(--camel)}
 </style>
 </head>
 <body>
@@ -725,7 +728,7 @@ function viewHome(){
     +'<div class="hero-copy2"><p class="season">Autumn Winter 2026</p><div class="rule"></div>'
     +'<h1 class="serif">Cut long.<br /><em>Worn quietly.</em></h1>'
     +'<p class="hero-lede">'+PRODUCTS.length+' pieces, each photographed on white, one at a time.</p>'
-    +'<p style="margin:2rem 0 0"><button class="btn-dark" data-shop="all">Shop the Collection</button></p>'
+    +'<p style="margin:2rem 0 0"><button class="hero-link" data-shop="all">Shop the collection <span aria-hidden="true">&rarr;</span></button></p>'
     +'<p class="meta">'+PRODUCTS.length+' sample pieces · Prices in EGP · Nothing for sale</p>'
     +'<p class="sample-note" style="max-width:32rem;margin:1.5rem 0 0">A design sample: the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
     +'</div>'
