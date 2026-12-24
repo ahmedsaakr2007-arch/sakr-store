@@ -8,10 +8,14 @@
 <title>SAKR — a menswear design sample</title>
 <meta name="description" content="SAKR — a design sample of a menswear storefront. Overcoats, suits, shirts and knits, trousers, shoes and accessories. Nothing here is for sale." />
 <meta name="robots" content="noindex,nofollow" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" type="image/avif" imagesrcset="look02-400.avif 400w, look02-600.avif 600w, look02-800.avif 800w" imagesizes="(min-width:1280px) 640px, (min-width:900px) 50vw, 100vw" fetchpriority="high" />
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-300-latin.woff2" crossorigin />
 <style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url("fonts/cormorant-300-latin.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/cormorant-300-latin.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/cormorant-300-latin.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/cormorant-300-latin.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/cormorant-400i-latin.woff2") format("woff2")}
 :root{
   --bg:#ffffff; --surface:#fafaf9; --stone:#f4f4f2; --text:#16130e; --dim:#6f6d68;
   --border:#e8e7e3; --camel:#8a6135; --on-accent:#ffffff;
@@ -23,6 +27,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:2.25rem}
 select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
 img{display:block;max-width:100%}
+picture{display:contents}
 .serif{font-family:"Cormorant Garamond","Times New Roman",serif}
 .luxe{letter-spacing:.28em;text-transform:uppercase}
 .wide2{letter-spacing:.14em;text-transform:uppercase}
@@ -588,9 +593,22 @@ var GOVERNORATES = ["Cairo","Giza","Alexandria","Qalyubia","Dakahlia","Gharbia",
 
 function egp(n){ return "EGP " + n.toLocaleString("en-US"); }
 function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-function img(p){ return p.img + ".jpg" + rs(p.img,0); }
-function imgKey(k){ return k + ".jpg" + rs(k,1); }
-function rs(b,hero){ return '" srcset="'+b+'-400.webp 400w, '+b+'-800.webp 800w" sizes="'+(hero?"(max-width:700px) 92vw, 560px":"(max-width:700px) 46vw, 320px")+'" data-rs="1'; }
+function img(p){ return p.img + ".jpg"; }
+function imgKey(k){ return k + ".jpg"; }
+var SZ={card:"(min-width:1024px) 280px, 46vw",hero:"(min-width:1280px) 640px, (min-width:900px) 50vw, 100vw",tile:"(min-width:1024px) 400px, 46vw",band:"(min-width:1024px) 600px, 100vw",stage:"(min-width:1024px) 600px, 92vw",rail:"42px",piece:"68px",thumb:"80px"};
+function pic(b,o){
+  o=o||{}; var s=o.sizes||SZ.card;
+  var attr='alt="'+(o.alt==null?"":o.alt)+'" decoding="async"';
+  if(o.style) attr+=' style="'+o.style+'"';
+  if(o.lazy) attr+=' loading="lazy"';
+  if(o.priority) attr+=' fetchpriority="'+o.priority+'"';
+  return '<picture><source type="image/avif" srcset="'+b+'-200.avif 200w, '+b+'-400.avif 400w, '+b+'-600.avif 600w, '+b+'-800.avif 800w" sizes="'+s+'" />'
+    +'<img src="'+b+'.jpg" srcset="'+b+'-400.webp 400w, '+b+'-800.webp 800w" sizes="'+s+'" data-rs="1" '+attr+' /></picture>';
+}
+function picPP(p){
+  return '<picture><source type="image/avif" srcset="'+p.img+'-p-p.avif" />'
+    +'<img src="'+p.img+'-p-p.webp" style="aspect-ratio:'+p.par+'" alt="'+esc(p.name)+'" decoding="async" fetchpriority="high" /></picture>';
+}
 function defaultSize(p){ return p.sizes[Math.floor(p.sizes.length/2)] || p.sizes[0] || "One Size"; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function load(key, fallback){ try{ var raw=localStorage.getItem(key); return raw?JSON.parse(raw):fallback; }catch(e){ return fallback; } }
@@ -706,7 +724,7 @@ function productCard(p){
   var wished=state.wishlist.indexOf(p.id)>=0;
   return '<article class="card">'
     +'<div class="ph img-zoom">'
-    +'<button data-open="'+p.id+'" aria-label="View '+esc(p.name)+'"><img src="'+img(p)+'" alt="'+esc(p.name)+'" loading="lazy" /></button>'
+    +'<button data-open="'+p.id+'" aria-label="View '+esc(p.name)+'">'+pic(p.img,{alt:esc(p.name),lazy:1,sizes:SZ.card})+'</button>'
     +(p.tag?'<span class="tag">'+esc(p.tag)+"</span>":"")
 
     +'<button class="wish-btn" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="'+(wished?"Remove ":"Add ")+esc(p.name)+(wished?" from wishlist":" to wishlist")+'">'+I.heart(wished)+"</button>"
@@ -752,7 +770,7 @@ function viewHome(){
     +'<p class="meta">'+PRODUCTS.length+' sample pieces · Prices in EGP · Nothing for sale</p>'
     +'<p class="sample-note" style="max-width:32rem;margin:1.5rem 0 0">A design sample: the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
     +'</div>'
-    +'<button class="hero-img img-zoom" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("look02")+'" alt="Model in the SAKR camel overcoat" fetchpriority="high" /></button>'
+    +'<button class="hero-img img-zoom" data-open="coat-camel" aria-label="Shop the Camel Overcoat">'+pic("look02",{alt:"Model in the SAKR camel overcoat",sizes:SZ.hero,priority:"high"})+'</button>'
     +'</section>'
     +'<div class="strip">A design sample &nbsp;·&nbsp; Nothing is sold here &nbsp;·&nbsp; No order is placed and nothing is charged</div>';
 
@@ -760,7 +778,7 @@ function viewHome(){
     +'<div class="tiles">'+tiles.map(function(t){
         var n=PRODUCTS.filter(function(p){return p.category===t.cat;}).length;
         return '<button class="tile img-zoom" data-shop="'+t.cat+'" aria-label="Shop '+esc(t.label)+'">'
-          +'<img src="'+imgKey(t.img)+'" alt="'+esc(t.label)+'" loading="lazy" />'
+          +pic(t.img,{alt:esc(t.label),lazy:1,sizes:SZ.tile})
           +'<span class="cap"><span><span class="name serif">'+esc(t.label)+'</span><span class="n">'+n+(n===1?' piece':' pieces')+'</span></span>'+I.arrow+"</span></button>";
       }).join("")+"</div></section>";
 
@@ -770,7 +788,7 @@ function viewHome(){
     +'<div class="grid-products">'+featured.map(productCard).join("")+"</div></section>";
 
   h+='<section class="look-band"><div class="wrap block look-grid">'
-    +'<div class="ph img-zoom"><img src="'+imgKey(look.img)+'" alt="LOOK 01 — '+esc(look.title)+'" loading="lazy" /></div>'
+    +'<div class="ph img-zoom">'+pic(look.img,{alt:"LOOK 01 — "+esc(look.title),lazy:1,sizes:SZ.band})+'</div>'
     +'<div class="look-copy"><p class="kicker">Homme · Autumn Winter 2026</p>'
     +'<h2 class="look-num serif">LOOK<br />01</h2>'
     +'<p class="look-title serif">'+esc(look.title)+"</p>"
@@ -791,7 +809,7 @@ function viewHome(){
     +'<div><p class="v serif">'+LOOKS.length+'</p><p class="l">Looks</p></div>'
     +'<div><p class="v serif">6</p><p class="l">Categories</p></div>'
     +'</div></div>'
-    +'<div class="ph img-zoom"><img src="'+imgKey("look05")+'" alt="Model in a grey knit and black trousers" loading="lazy" /></div>'
+    +'<div class="ph img-zoom">'+pic("look05",{alt:"Model in a grey knit and black trousers",lazy:1,sizes:SZ.band})+'</div>'
     +"</section>";
   return h;
 }
@@ -857,7 +875,7 @@ function viewLooks(){
     +'<div class="lks-body"><div class="lks-left">'
     +'<div class="lks-rail">'+LOOKS.map(function(l){
         return '<button data-golook="'+l.n+'" aria-current="'+(l.n===look.n)+'" aria-label="Look 0'+l.n+' — '+esc(l.title)+'">'
-          +'<img src="'+imgKey(l.img)+'" alt="" loading="lazy" /><span class="lks-rl">0'+l.n+'</span></button>';
+          +pic(l.img,{lazy:1,sizes:SZ.rail})+'<span class="lks-rl">0'+l.n+'</span></button>';
       }).join("")+'</div>'
     +'<div class="lks-caption"><p class="lks-look">Look 0'+look.n+' / 0'+LOOKS.length+'</p>'
     +'<h1 class="lks-title serif">'+esc(look.title)+'</h1>'
@@ -865,14 +883,14 @@ function viewLooks(){
     +(look.total===false?"":'<button class="lks-add" data-add-look="'+(look.n-1)+'">Add the look — '+egp(total)+'</button>')
     +'<ul class="lks-pieces">'+pieces.map(function(p){
         return '<li><button data-open="'+p.id+'" aria-label="'+esc(p.name)+' — '+egp(p.price)+'">'
-          +'<img src="'+img(p)+'" alt="" loading="lazy" /></button>'
+          +pic(p.img,{lazy:1,sizes:SZ.piece})+'</button>'
           +'<span class="lb">'+esc(p.name)+'</span><span class="pp">'+egp(p.price)+'</span></li>';
       }).join("")+'</ul></div>'
     +'<div class="lks-pager"><button data-golook="'+prev.n+'" aria-label="Previous look">← 0'+prev.n+'</button>'
     +'<span>0'+i+' / 0'+LOOKS.length+'</span>'
     +'<button data-golook="'+next.n+'" aria-label="Next look">0'+next.n+' →</button></div>'
     +'</div>'
-    +'<figure class="lks-stage"><img src="'+imgKey(look.img)+'" alt="LOOK 0'+look.n+' — '+esc(look.title)+'" /></figure>'
+    +'<figure class="lks-stage">'+pic(look.img,{alt:"LOOK 0"+look.n+" — "+esc(look.title),sizes:SZ.stage,priority:"high"})+'</figure>'
     +'</div></section>';
   return h;
 }
@@ -894,7 +912,7 @@ function viewProduct(){
   var h='<section class="wrap" style="padding-top:2rem;padding-bottom:3.5rem">'
     +'<div class="back-row"><button class="back-link" data-back>← Back</button><button class="back-link" data-shop="all">The Collection</button></div>'
     +'<div class="product-grid">'
-    +'<div class="product-ph img-zoom"><img src="'+p.img+'-p-p.webp" style="aspect-ratio:'+p.par+'" alt="'+esc(p.name)+'" />'
+    +'<div class="product-ph img-zoom">'+picPP(p)
     +(p.tag?'<span class="tag">'+esc(p.tag)+"</span>":"")+"</div>"
     +'<div class="product-info"><p class="kicker">'+esc(catLabel)+' · Autumn Winter 2026</p>'
     +'<h1 class="serif">'+esc(p.name)+"</h1>"
@@ -975,7 +993,7 @@ function viewCheckout(){
     +'<aside class="summary"><h2 class="sub-head">Order Summary</h2><ul>'
     +state.cart.map(function(line){
         var p=byId(line.productId); if(!p) return "";
-        return '<li><img src="'+img(p)+'" alt="" /><div class="info"><p class="nm serif">'+esc(p.name)+'</p>'
+        return '<li>'+pic(p.img,{sizes:SZ.thumb})+'<div class="info"><p class="nm serif">'+esc(p.name)+'</p>'
           +'<p class="dt">'+esc(line.color)+" · Size "+esc(line.size)+" · ×"+line.qty+"</p></div>"
           +'<span class="pr">'+egp(p.price*line.qty)+"</span></li>";
       }).join("")
@@ -1021,7 +1039,7 @@ function orderView(order){
       }).join("")+"</div>"
     +'<ul class="order-items">'+order.items.map(function(item){
         var p=byId(item.productId);
-        return "<li>"+(p?'<img src="'+img(p)+'" alt="" />':"")
+        return "<li>"+(p?pic(p.img,{sizes:SZ.thumb}):"")
           +'<div class="info"><p class="nm serif">'+esc(item.name)+'</p><p class="dt">'+esc(item.color)+" · Size "+esc(item.size)+" · ×"+item.qty+"</p></div>"
           +'<span class="pr">'+egp(item.price*item.qty)+"</span></li>";
       }).join("")+"</ul>"
@@ -1077,7 +1095,7 @@ function renderDrawer(){
   }else{
     body='<ul class="drawer-items">'+state.cart.map(function(line,i){
           var p=byId(line.productId); if(!p) return "";
-          return '<li><img src="'+img(p)+'" alt="'+esc(p.name)+'" /><div class="info">'
+          return '<li>'+pic(p.img,{alt:esc(p.name),sizes:SZ.thumb})+'<div class="info">'
             +'<div class="top"><button class="nm serif" data-open="'+p.id+'">'+esc(p.name)+"</button>"
             +'<button class="rm" data-remove-line="'+i+'" aria-label="Remove '+esc(p.name)+'">'+I.x+"</button></div>"
             +'<p class="dt">'+esc(line.color)+" · Size "+esc(line.size)+"</p>"
