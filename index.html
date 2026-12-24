@@ -469,6 +469,20 @@ header{background:#fff;border-bottom:1px solid var(--text);backdrop-filter:none}
 }
 .sheet-nav{display:none}
 @media(max-width:700px){.sheet-nav{display:grid}}
+
+/* hero: type-led on white, one look photograph bled to the right edge */
+.hero-band{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid var(--border)}
+.hero-copy2{padding:4rem 2rem 4rem max(1.5rem, calc((100vw - 80rem)/2 + 2rem));text-align:left;align-self:center}
+.hero-copy2 .rule{margin:1.1rem 0 1.6rem}
+.hero-copy2 .hero-lede{margin-top:1.4rem;font-size:15px;color:var(--dim);max-width:26rem}
+.hero-img{border:0;padding:0;background:var(--stone);display:block;min-height:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:top center;aspect-ratio:4/5}
+@media(max-width:800px){
+  .hero-band{grid-template-columns:1fr}
+  .hero-img{order:1}
+  .hero-copy2{order:2;padding:1.75rem 1rem 2.25rem;text-align:left}
+  .hero-copy2 .hero-lede{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -707,16 +721,16 @@ function viewHome(){
     {cat:"shoes",label:"Shoes",img:"shoe-brown-derby"},
     {cat:"accessories",label:"Accessories",img:"acc-belt-tan"}
   ];
-  var h='<section class="wrap hero rise"><div class="hero-grid">'
-    +'<button class="img-zoom hero-p" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("look02")+'" alt="Model in the SAKR camel overcoat" /></button>'
-    +'<button class="img-zoom hero-p" data-open="coat-tan" aria-label="Shop the Tan Jacket"><img src="'+imgKey("look01")+'" alt="Model in the SAKR tan jacket" /></button>'
-    +'<button class="img-zoom hero-p" data-open="suit-black" aria-label="Shop the Black Suit"><img src="'+imgKey("look03")+'" alt="Model in the SAKR black suit" /></button>'
-    +'</div><div class="hero-copy"><p class="season">Autumn Winter 2026</p><div class="rule"></div>'
+  var h='<section class="hero-band">'
+    +'<div class="hero-copy2"><p class="season">Autumn Winter 2026</p><div class="rule"></div>'
     +'<h1 class="serif">Cut long.<br /><em>Worn quietly.</em></h1>'
+    +'<p class="hero-lede">'+PRODUCTS.length+' pieces, each photographed on white, one at a time.</p>'
     +'<p style="margin:2rem 0 0"><button class="btn-dark" data-shop="all">Shop the Collection</button></p>'
     +'<p class="meta">'+PRODUCTS.length+' sample pieces · Prices in EGP · Nothing for sale</p>'
-    +'<p class="sample-note" style="max-width:36rem;margin-left:auto;margin-right:auto">A design sample: the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
-    +"</div></section>"
+    +'<p class="sample-note" style="max-width:32rem;margin:1.5rem 0 0">A design sample: the bag and any order stay in this browser. Nothing is sent and nothing is charged.</p>'
+    +'</div>'
+    +'<button class="hero-img img-zoom" data-open="coat-camel" aria-label="Shop the Camel Overcoat"><img src="'+imgKey("look02")+'" alt="Model in the SAKR camel overcoat" fetchpriority="high" /></button>'
+    +'</section>'
     +'<div class="strip">A design sample &nbsp;·&nbsp; Nothing is sold here &nbsp;·&nbsp; No order is placed and nothing is charged</div>';
 
   h+='<section class="wrap block">'+sectionHead("The Collection","Six rooms, one house")
