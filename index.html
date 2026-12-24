@@ -458,6 +458,17 @@ header{background:#fff;border-bottom:1px solid var(--text);backdrop-filter:none}
   .card .name-btn .nm{font-size:11px;letter-spacing:.1em}
   .footer-public{font-size:13px;line-height:1.75;color:#3d3a34}
 }
+
+@media(max-width:700px){
+  .nav-mobile{display:none}
+  header{padding-top:.35rem;padding-bottom:.35rem}
+  .shop-head{padding-bottom:.75rem}
+  .shop-head .kicker,.shop-head h1{display:none}
+  .sheet-nav{display:grid;grid-template-columns:1fr 1fr;gap:.65rem 1rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+  .sheet-nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;min-height:24px}
+}
+.sheet-nav{display:none}
+@media(max-width:700px){.sheet-nav{display:grid}}
 </style>
 </head>
 <body>
@@ -764,10 +775,14 @@ function viewShop(){
   var items=shopItems();
   var catLabel="";
   CATEGORIES.forEach(function(c){ if(c.id===state.shopCat) catLabel=c.label; });
-  var h='<section class="wrap page-head" style="padding-bottom:3.5rem">'
+  var h='<section class="wrap page-head shop-head">'
     +'<p class="kicker">Autumn Winter 2026</p><h1 class="serif">The Collection</h1>'
     +'<div class="shop-bar"><button class="filter-toggle" data-filter-toggle aria-expanded="false">Filters</button><span class="shop-count">'+items.length+' pieces</span></div>'
-    +'<div class="toolbar"><div class="chips" role="group" aria-label="Filter by category">'
+    +'<div class="toolbar"><nav class="sheet-nav" aria-label="Sections">'
+    +'<a href="#/shop" data-nav="shop-all">Collection</a><a href="#/l/look01" data-nav="looks">Looks</a>'
+    +'<a href="#/c/coats" data-nav="shop-coats">Overcoats</a><a href="#/c/suits" data-nav="shop-suits">Suits</a>'
+    +'<a href="#/c/shoes" data-nav="shop-shoes">Shoes</a><a href="#/track" data-nav="track">Track Order</a></nav>'
+    +'<div class="chips" role="group" aria-label="Filter by category">'
     +CATEGORIES.map(function(c){
         return '<button class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.shopCat===c.id)+'">'+esc(c.label)+"</button>";
       }).join("")
