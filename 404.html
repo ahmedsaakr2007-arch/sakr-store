@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#ffffff; --surface:#fafafa; --stone:#f4f4f4; --text:#16130e; --dim:#6f6d68;
-  --border:#e8e8e8; --camel:#8a6135; --on-accent:#ffffff;
+  --bg:#ffffff; --surface:#fafaf9; --stone:#f4f4f2; --text:#16130e; --dim:#6f6d68;
+  --border:#e8e7e3; --camel:#8a6135; --on-accent:#ffffff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -433,7 +433,19 @@ footer{margin-top:1rem;border-top:1px solid var(--border);background:var(--surfa
   bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 [hidden]{display:none!important}
 @media(max-width:520px){.piece-item{flex-wrap:wrap;row-gap:.25rem}.piece-item .add-one{margin-left:auto}.look-article{min-width:0}.look-copy{min-width:0}}
-.link-quiet{display:inline-flex;align-items:center;min-height:24px}.add{min-height:24px}.card .add{min-height:24px}.footer-links a{display:inline-flex;align-items:center;min-height:24px}.lks-pager{margin-top:-1.5rem}.lks-pager button{border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:.45rem .8rem;min-height:30px;min-width:44px;text-align:center}.lks-pager button:hover,.lks-pager button:focus-visible{border-color:var(--text);background:rgba(0,0,0,.05)}.lks-rail button[aria-current="true"]{outline:1px solid var(--text);outline-offset:2px}.lks-stage{padding-bottom:3vh}.nav-desktop a{display:inline-flex;align-items:center;min-height:24px;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:none}.nav-desktop a:hover{color:var(--camel)}</style>
+.link-quiet{display:inline-flex;align-items:center;min-height:24px}.add{min-height:24px}.card .add{min-height:24px}.footer-links a{display:inline-flex;align-items:center;min-height:24px}.lks-pager{margin-top:-1.5rem}.lks-pager button{border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:.45rem .8rem;min-height:30px;min-width:44px;text-align:center}.lks-pager button:hover,.lks-pager button:focus-visible{border-color:var(--text);background:rgba(0,0,0,.05)}.lks-rail button[aria-current="true"]{outline:1px solid var(--text);outline-offset:2px}.lks-stage{padding-bottom:3vh}.nav-desktop a{display:inline-flex;align-items:center;min-height:24px;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:none}.nav-desktop a:hover{color:var(--camel)}
+/* ---- design pass: Massimo Dutti-derived scale, SAKR's own identity ---- */
+header{background:#fff;border-bottom:1px solid var(--text);backdrop-filter:none}
+.nav-desktop a,.nav-mobile a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:900px){.nav-desktop a{font-size:13px;letter-spacing:.16em}}
+.grid-products{grid-template-columns:repeat(2,1fr);gap:2rem 1.75rem}
+@media(min-width:900px){.grid-products{grid-template-columns:repeat(4,1fr);gap:2.5rem 2rem}}
+.card .name-btn{margin-top:.6rem}
+.card .name-btn .nm{font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase}
+.card .price,.card .p{font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.btn,.add,.button,.add-to-bag{background:#fff;color:var(--text);border:1px solid var(--text);border-radius:0;min-height:34px;padding:.55rem 1rem;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover,.add:hover,.button:hover{background:var(--text);color:#fff}
+</style>
 </head>
 <body>
 <header>
