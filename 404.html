@@ -77,7 +77,7 @@ img{display:block;max-width:100%}
 .lks-title{font-size:1.375rem;font-style:italic;font-weight:300;margin:.4rem 0 0}
 .lks-note{margin:.5rem 0 0;max-width:26rem;font-size:13px;line-height:1.65;color:var(--dim)}
 .lks-add{margin-top:.9rem;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;width:auto;min-height:0;background:none;color:inherit;white-space:nowrap}
-.lks-add:hover{color:var(--camel);border-color:var(--camel)}
+.lks-add:hover{background:var(--camel);color:var(--on-accent);border-color:var(--camel)}
 .lks-pager{order:5;display:flex;align-items:center;gap:1rem;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 .lks-pager button{padding:.25rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--text);min-height:0;background:none;border:0}
 .lks-pager button:hover{color:var(--camel)}
@@ -115,7 +115,7 @@ header.hdr-slim{box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .motion-band{display:flex;width:100%;height:clamp(34px,4vw,58px);overflow:hidden;background:var(--bg)}
 .motion-band>span{display:block;height:100%}
 .motion-band>span:nth-child(1){width:52%;background:var(--stone)}
-.motion-band>span:nth-child(2){width:26%;background:var(--camel)}
+.motion-band>span:nth-child(2){width:26%;background:var(--text)}
 .motion-band>span:nth-child(3){width:22%;background:var(--text)}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 
@@ -189,9 +189,9 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .card .price{margin-top:.375rem;display:flex;align-items:baseline;gap:.5rem;font-size:12px}
 .card .price .cur{letter-spacing:.14em}
 .card .price .was{color:var(--dim);text-decoration:line-through}
-.card .add{margin-top:.5rem;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;width:auto;align-self:flex-start;min-height:0;opacity:0;visibility:hidden;transition:opacity .18s ease}
+.card .add{margin-top:.625rem;border:0;background:var(--camel);color:var(--on-accent);font-weight:600;padding:.5rem 1rem;font-size:10px;letter-spacing:.18em;text-transform:uppercase;width:auto;align-self:flex-start;min-height:0;opacity:0;visibility:hidden;transition:opacity .18s ease}
 .card:hover .add,.card:focus-within .add{opacity:1;visibility:visible}
-.card .add:hover{color:var(--camel);border-color:var(--camel)}
+.card .add:hover{background:#744F28;color:var(--on-accent)}
 @media(hover:none){.card .add{opacity:1;visibility:visible}}
 
 /* look teaser + looks */
@@ -291,8 +291,8 @@ section.block{padding-top:3.5rem;padding-bottom:3.5rem}
 .qty .n{min-width:1.5rem;text-align:center;font-size:14px}
 .buy-row .add-bag{flex:0 1 auto;background:var(--text);color:var(--on-accent);padding:1rem 1.5rem;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 .buy-row .wish-sq{border:1px solid var(--border);padding:0 1rem;display:inline-flex;align-items:center}
-.buy-now{margin-top:1.25rem;width:auto;border:0;border-bottom:1px solid var(--text);padding:.3rem 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;background:none}
-.buy-now:hover{color:var(--camel);border-color:var(--camel)}
+.buy-now{margin-top:1.25rem;width:auto;border:0;background:var(--camel);color:var(--on-accent);font-weight:600;padding:.75rem 1.5rem;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.buy-now:hover{background:#744F28;color:var(--on-accent)}
 .product-desc{margin-top:2rem;line-height:1.65;color:var(--dim)}
 .accordions{margin-top:2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .accordions details{padding:1rem 0}
